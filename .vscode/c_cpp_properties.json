@@ -1,0 +1,32 @@
+{
+    "configurations": [
+        {
+            "name": "Mac",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/opt/homebrew/Cellar/allegro/5.2.10.1_2/include"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/clang",
+            "cStandard": "c17",
+            "cppStandard": "c++14",
+            "intelliSenseMode": "macos-clang-arm64",
+            "compilerArgs": [
+                "\"-I\", \"/opt/homebrew/Cellar/allegro/5.2.10.1_2/include\"",
+                "\"-L\", \"/opt/homebrew/Cellar/allegro/5.2.10.1_2/lib\"",
+                "-lallegro_primitives",
+                "-lallegro_image",
+                "-lallegro_color",
+                "-lallegro_font",
+                "-lallegro_ttf",
+                "-lallegro_audio",
+                "-lallegro_acodec",
+                "-lallegro_video",
+                "-lallegro_dialog",
+                "-lallegro_physfs",
+                "-lallegro_memfile"
+            ]
+        }
+    ],
+    "version": 4
+}

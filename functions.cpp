@@ -1,0 +1,145 @@
+#include <stdio.h>
+#include <allegro5/allegro.h>
+#include <allegro5/allegro_image.h>
+#include <allegro5/allegro_font.h>
+#include <allegro5/allegro_ttf.h>
+#include "header.h"
+//All functions of project
+
+//*********** FUNCTIONS ******************************
+
+/*
+//clear seals
+void clearSeals(Seal seals[], int numSeals) {
+    for (int i = 0; i < numSeals; i++) {
+        seals[i] = {"", 0, 0, 0};
+    }
+}
+
+
+//declare seals
+void initSeals(Scene scenes[]) {
+    clearSeals
+    //Seal seals[scenes[i].numSeals];
+    for (int i = 0; i < scenes[i].numSeals; i++) {
+        seals[i] = {"SealName", 0, 100, 100}; // Initialize seals with default values
+    }
+    // Add more seals as needed
+}
+
+//how to deal with seals? maybe declare the struct array of seals, then just use them over and over?
+//create NEW seals array for each scene! dont clear it. that way the healths will stay the same!
+//that wont exactly work. put seals array within scenes struct.
+*/
+
+//SCENE/SEAL SETUP:
+//- initialize a scene which has list of seals within its struct
+//- use switch statement for different types of scenes
+//- for playable scenes, populate with seals from that scene's seal array
+//  - populating from seals should populate from the array, BUT should create new seals if the array is empty.
+//  - the seal positions should be derived from the scene's preset positions for seals. (ie, if scene has 3 seals, there will be 3 instances of positons in the scene struct to use for seal placement)
+
+void clear() {
+    // Clear the screen
+    al_clear_to_color(al_map_rgb(0, 0, 0));
+}
+
+int loadStats(UserStatistics &stats) {
+    FILE *fptr;
+    fptr = fopen("userStat.txt", "r");
+    if (fptr == NULL) {
+        error("Could not open userStat.txt to populate user statistics.");
+        return -1; // Error opening file
+    }
+    fscanf(fptr, "Happiness: %d\nSealsCured: %d", &stats.happiness, &stats.sealsCured);
+    fclose(fptr);
+    return 0;
+}
+
+int saveStats(UserStatistics &stats) {
+    FILE *fptr;
+    fptr = fopen("userStat.txt", "w");
+    if (fptr == NULL) {
+        error("Could not open userStat.txt to save user statistics.");
+        return -1; // Error opening file
+    }
+    fprintf(fptr, "Happiness: %d\nSealsCured: %d", stats.happiness, stats.sealsCured);
+    fclose(fptr);
+    return 0;
+}
+
+void initScene(Scene scenes[], int index) {
+    clear();
+    activeScene = index;
+    switch (scenes[index].type) {
+        case 0:
+            // init seals etc
+            break;
+        case 1:
+            specialSceneSetup(index);
+            break;
+        case 2:
+            // load whatever
+            break;
+        default:
+            error("Unknown scene type.");
+            break;
+    }
+}
+
+void specialSceneSetup(int index) {
+    switch (index) {
+        case 0:
+            // setup the main menu
+            al_draw_bitmap(scenes[index].bg, 0, 0, 0);
+            //load sprites
+
+            break;
+        case 1:
+            // setup the map
+            break;
+        default:
+            error("Unknown special scene index.");
+            break;
+    }
+}
+
+void newSeals(Scene scenes[], int sceneIndex) {
+    //checking if there are already seals in the scene
+    if (scenes[sceneIndex].seals == 0) {
+        for (int i = 0; i < scenes[sceneIndex].numSeals; i++) {
+            scenes[sceneIndex].seals[i].happiness = 100;
+            strcpy(scenes[sceneIndex].seals[i].name, sealNames[rando(60)]);
+        }
+    } else {
+        error("Scene already has seals assigned.");
+    }
+}
+
+//void (load) gameUI()
+// for reg playable scenes
+
+int rando(int index) {
+    return rand() % index;
+}
+
+void error(char msg[]) {
+    printf("ERROR: %s\n", msg);
+}
+
+/*void loadBitmaps() {
+    //load all bitmap arrays for the al_load_bitmap function
+    //load backgrounds in one array, use those background variables for paths in scenes struct array
+    ALLEGRO_BITMAP *scBGs[20] = {
+        al_load_bitmap("assets/bg/sc0.png"),
+        al_load_bitmap("assets/bg/sc1.png"),
+        al_load_bitmap("assets/bg/sc2.png"),
+        // add
+    };
+    ALLEGRO_BITMAP *sprites[20] = {
+        al_load_bitmap("assets/sprites/sc0/button_map.png"),
+        al_load_bitmap("assets/sprites/sc0/button_info.png"),
+        // add
+    };
+}
+*/
