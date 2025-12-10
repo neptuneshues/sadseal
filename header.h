@@ -79,66 +79,15 @@ Scene scenes[20] = {
 */
 
 //seal names
-const char sealNames[60][50] = {
-    "Sammy",
-    "Sally",
-    "Sid",
-    "Sophie",
-    "Steve",
-    "Sunny",
-    "Spike",
-    "Sugar",
-    "Smokey",
-    "Shadow",
-    "Snowball",
-    "Squeaky",
-    "Squirt",
-    "Salty",
-    "Sprinkles",
-    "Snickers",
-    "Scooter",
-    "Sundae",
-    "Swimmy",
-    "Snappy",
-    "Sailor",
-    "Socks",
-    "Sparky",
-    "Sushi",
-    "Snooze",
-    "Sarge",
-    "Smitty",   
-    "Scrappy",
-    "Snoopy",
-    "Sable",
-    "Sundance",
-    "Sprocket",
-    "Sultan",
-    "Sage",
-    "Sparrow",
-    "Slick",
-    "Smudge",
-    "Karl Marx",
-    "Snuggle",
-    "Sprout",
-    "Swifty",
-    "Swoosh",
-    "Sizzle",
-    "Squall",
-    "Scamp",
-    "Snazzy",
-    "Nelson Mandela",
-    "Sprocket",
-    "Swirl",
-    "Sundae",
-};
+char sealNames[60][50];
 
 //game information
-const char gameTitle[50] = "Sad Seal";
-const char bio[200] = "A simulation of very sad seals in a very wintery season.";
-const char author[50] = "Hue Hetherington";
-const char copyright[50] = "© 2025 Hue Hetherington";
-const float gameVersion = 0.0;
-const char gameVersionName[20] = "0 Sandpaper";
+char gameTitle[50];
+char bio[200];
+char author[50];
+char copyright[50];
+float gameVersion;
+char gameVersionName[20];
 /* name possibilites:
 - courier
 - whistleblower

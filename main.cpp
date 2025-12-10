@@ -9,8 +9,6 @@
 
 int main(int argc, char *argv[]) { 
 
-    activeScene = 0;
-
     printf("BEGINNING GAME: GAME VERSION %f - (%s)\n", gameVersion, gameVersionName);
     
     ALLEGRO_DISPLAY *display = nullptr;
@@ -34,6 +32,11 @@ int main(int argc, char *argv[]) {
     	return -1;
 	}
 
+    //declarations
+    activeScene = 0;
+    userStats.happiness = 100;
+    userStats.sealsCured = 0;
+
     Scene scenes[20] = {
     {"Main", 1, 0, {}, {{1, 2}, {9, 12}, {19, 220}}, 0, al_load_bitmap("assets/bg/sc0.png"), "The main menu of the game. First to start."},
     {"Map", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc1.png"), "The map of the campus that shows all playable scenes"},
@@ -41,12 +44,102 @@ int main(int argc, char *argv[]) {
 
     // Add more scenes as needed
     };
-    
+
+    //DECLARATIONS
+
+    //seal names
+    sealNames[60][50] = {
+        "Sammy",
+        "Sally",
+        "Sid",
+        "Sophie",
+        "Steve",
+        "Sunny",
+        "Spike",
+        "Sugar",
+        "Smokey",
+        "Shadow",
+        "Snowball",
+        "Squeaky",
+        "Squirt",
+        "Salty",
+        "Sprinkles",
+        "Snickers",
+        "Scooter",
+        "Sundae",
+        "Swimmy",
+        "Snappy",
+        "Sailor",
+        "Socks",
+        "Sparky",
+        "Sushi",
+        "Snooze",
+        "Sarge",
+        "Smitty",   
+        "Scrappy",
+        "Snoopy",
+        "Sable",
+        "Sundance",
+        "Sprocket",
+        "Sultan",
+        "Sage",
+        "Sparrow",
+        "Slick",
+        "Smudge",
+        "Karl Marx",
+        "Snuggle",
+        "Sprout",
+        "Swifty",
+        "Swoosh",
+        "Sizzle",
+        "Squall",
+        "Scamp",
+        "Snazzy",
+        "Nelson Mandela",
+        "Sprocket",
+        "Swirl",
+        "Sundae",
+    };
+
+    //game information
+    strcpy(gameTitle, "Sad Seal");
+    strcpy(bio, "A simulation of very sad seals in a very wintery season.");
+    strcpy(author, "Hue Hetherington");
+    strcpy(copyright, "© 2025 Hue Hetherington");
+    gameVersion = 0.0;
+    strcpy(gameVersionName, "0 Sandpaper");
+    /* name possibilites:
+    - courier
+    - whistleblower
+    - poly
+    - sandpaper
+    - velcro
+    - kiln
+    - brick
+    - concrete
+    - gravel
+    - flint
+    - pumice
+    - sandstone
+    - chalk
+    - talc
+    - soapstone
+    - slate
+    - marble
+    - granite
+    - basalt
+    */
+    /*Game LOG
+    - 0.0, 1 Dec - present
+
+    */
+
+    //************************************** */
+
     loadStats(userStats);
 
     //init main scene
     initScene(scenes, 0);
-
     
     return 0;
 }
