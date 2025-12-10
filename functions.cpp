@@ -68,7 +68,7 @@ int saveStats(UserStatistics &stats) {
     return 0;
 }
 
-void initScene(Scene scenes[], int index) {
+void initScene(Scene scenes[], int index, int &activeScene) {
     clear();
     activeScene = index;
     switch (scenes[index].type) {
@@ -76,7 +76,7 @@ void initScene(Scene scenes[], int index) {
             // init seals etc
             break;
         case 1:
-            specialSceneSetup(index);
+            specialSceneSetup(scenes, index);
             break;
         case 2:
             // load whatever
@@ -85,9 +85,10 @@ void initScene(Scene scenes[], int index) {
             error("Unknown scene type.");
             break;
     }
+    al_flip_display();  // Show the drawn content
 }
 
-void specialSceneSetup(int index) {
+void specialSceneSetup(Scene scenes[], int index) {
     switch (index) {
         case 0:
             // setup the main menu
@@ -104,9 +105,9 @@ void specialSceneSetup(int index) {
     }
 }
 
-void newSeals(Scene scenes[], int sceneIndex) {
+void newSeals(char* sealNames[], Scene scenes[], int sceneIndex) {
     //checking if there are already seals in the scene
-    if (scenes[sceneIndex].seals == 0) {
+    if (scenes[sceneIndex].seals[0].name[0] == '\0') {
         for (int i = 0; i < scenes[sceneIndex].numSeals; i++) {
             scenes[sceneIndex].seals[i].happiness = 100;
             strcpy(scenes[sceneIndex].seals[i].name, sealNames[rando(60)]);
@@ -123,7 +124,7 @@ int rando(int index) {
     return rand() % index;
 }
 
-void error(char msg[]) {
+void error(const char msg[]) {
     printf("ERROR: %s\n", msg);
 }
 

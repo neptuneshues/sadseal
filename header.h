@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include <allegro5/allegro.h>
 #include <allegro5/allegro_image.h>
 #include <allegro5/allegro_font.h>
@@ -6,13 +7,13 @@
 
 //prototypes
 void clear();
-void initScene(struct Scene scenes[], int index);
-void specialSceneSetup(int index);
+void initScene(struct Scene scenes[], int index, int &activeScene);
+void specialSceneSetup(Scene scenes[], int index);
 int loadStats(struct UserStatistics &stats);
 int saveStats(struct UserStatistics &stats);
-void newSeals(struct Scene scenes[], int sceneIndex);
 int rando(int index);
-void error(char msg[]);
+void error(const char msg[]);
+void newSeals(char sealNames[], struct Scene scenes[], int sceneIndex);
 
 //*********** STRUCTS ******************************
 
@@ -56,17 +57,28 @@ struct UserStatistics {
     int sealsCured;
 };
 
-//*********** GLOBAL VARIABLES ******************************
+//************ GLOBALS ******************************
+extern int activeScene;
+extern UserStatistics userStats;
 
-int activeScene;
-#define SIZE_W 2500
-#define SIZE_H 1500
+extern Scene scenes[20];
+
+//seal names
+extern char sealNames[60][50];
+
+//game information
+extern char gameTitle[50];
+extern char bio[200];
+extern char author[50];
+extern char copyright[50];
+extern float gameVersion;
+extern float subGameVersion;
+extern char gameVersionName[20];
+
+#define DISPLAY_W 2500
+#define DISPLAY_H 1500
 
 //The user's stats
-UserStatistics userStats;
-
-Scene scenes[20];
-
 /*
 //now declared in main.cpp for time being
 Scene scenes[20] = {
@@ -76,40 +88,4 @@ Scene scenes[20] = {
 
     // Add more scenes as needed
 };
-*/
-
-//seal names
-char sealNames[60][50];
-
-//game information
-char gameTitle[50];
-char bio[200];
-char author[50];
-char copyright[50];
-float gameVersion;
-char gameVersionName[20];
-/* name possibilites:
-- courier
-- whistleblower
-- poly
-- sandpaper
-- velcro
-- kiln
-- brick
-- concrete
-- gravel
-- flint
-- pumice
-- sandstone
-- chalk
-- talc
-- soapstone
-- slate
-- marble
-- granite
-- basalt
-*/
-/*Game LOG
-- 0.0, 1 Dec - present
-
 */
