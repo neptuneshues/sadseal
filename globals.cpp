@@ -6,20 +6,14 @@
     #include <allegro5/allegro_font.h>
     #include <allegro5/allegro_ttf.h>   
     #include "header.h"
+
+    //"SCENES" have been declared in MAIN.CPP 
+
+    //MAKE FUNCTION TO DECLARE SCENES IN HERE. CALL ON IN MAIN.CPP.
     
     //declarations
     int activeScene = 0;
     UserStatistics userStats = {100, 0};
-
-    /*
-    Scene scenes[20] = {    
-    {"Main", 1, 0, {}, {{1, 2}, {9, 12}, {19, 220}}, 0, al_load_bitmap("assets/bg/sc0.png"), "The main menu of the game. First to start."},
-    {"Map", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc1.png"), "The map of the campus that shows all playable scenes"},
-    {"Busstop", 0, 2, {}, {}, 0, al_load_bitmap("assets/bg/sc2.png"), "A TransLink busstop. 2 seals"},
-
-    // Add more scenes as needed
-    };
-    */ // CANNOT LOAD BITMAPS AT GLOBAL SCALE
 
     //seal names
     char sealNames[60][50] = {
