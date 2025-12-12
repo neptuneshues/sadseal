@@ -37,29 +37,32 @@ int main(int argc, char *argv[]) {
 
     //************************************** */
 
-    //declaration of certain globals
+    //declaration of globals that require allegro functions
     Scene scenes[20] = {    
-    {"Main", 1, 0, {}, {{1, 2}, {9, 12}, {19, 220}}, 0, al_load_bitmap("assets/bg/sc0.png"), "The main menu of the game. First to start."},
-    {"Map", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc1.png"), "The map of the campus that shows all playable scenes"},
-    {"Busstop", 0, 2, {}, {}, 0, al_load_bitmap("assets/bg/sc2.png"), "A TransLink busstop. 2 seals"},
-
-    // Add more scenes as needed
+        {"Main", 1, 0, {}, {{1, 2}, {9, 12}, {19, 220}}, 0, al_load_bitmap("assets/bg/sc0.png"), {0, 1, 2}, "The main menu of the game. First to start."},
+        {"Map", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc1.png"), {}, "The map of the campus that shows all playable scenes"},
+        {"Busstop", 0, 2, {}, {}, 0, al_load_bitmap("assets/bg/sc2.png"), {}, "A TransLink busstop. 2 seals"},
+        
     };
-    
+
+    Sprite sprites[100] = {
+        {"credits", 1, false, false, 0, al_load_bitmap("assets/sprites/sc0/button_credits.png"), {120, 950}},
+        {"info", 1, false, false, 0, al_load_bitmap("assets/sprites/sc0/button_info.png"), {120, 800}},
+        {"map", 1, false, false, 0, al_load_bitmap("assets/sprites/sc0/button_map.png"), {120, 650}},
+        {"wordmark", 3, true, false, NULL, al_load_bitmap("assets/sprites/global/wordmark.png"), {0, 0}},
+        {"seal", 2, true, true, NULL, al_load_bitmap("assets/sprites/global/seal.png"), {0, 0}}
+    };
+
+    //beginning simulation
     printf("BEGINNING GAME: GAME VERSION %f - (%s)\n", gameVersion, gameVersionName);
 
     loadStats(userStats);
     printf("User Statistics Loaded: Happiness %d, Seals Cured %d\n", userStats.happiness, userStats.sealsCured);
 
-    //init main scene
-    initScene(scenes, 0, activeScene);
+    //initialize main menu (sc0)
+    initScene(scenes, 0, sprites, activeScene);
 
-    al_draw_bitmap(al_load_bitmap("assets/sprites/sc0/button_map.png"), 50, 50, 0);
-    if (!al_load_bitmap("assets/sprites/sc0/button_map.png")) {
-        error("Failed to load button bitmap!");
-    }
-
-    //wait for 20 seconds.
+    //wait for 20 seconds
     al_rest(20.0);
 
     // Free up memory taken by display.

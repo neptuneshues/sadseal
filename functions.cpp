@@ -68,7 +68,7 @@ int saveStats(UserStatistics &stats) {
     return 0;
 }
 
-void initScene(Scene scenes[], int index, int &activeScene) {
+void initScene(Scene scenes[], int index, Sprite sprites[], int &activeScene) {
     clear();
     activeScene = index;
     switch (scenes[index].type) {
@@ -76,7 +76,7 @@ void initScene(Scene scenes[], int index, int &activeScene) {
             // init seals etc
             break;
         case 1:
-            specialSceneSetup(scenes, index);
+            specialSceneSetup(scenes, index, sprites);
             break;
         case 2:
             // load whatever
@@ -88,12 +88,16 @@ void initScene(Scene scenes[], int index, int &activeScene) {
     al_flip_display();  // Show the drawn content
 }
 
-void specialSceneSetup(Scene scenes[], int index) {
+void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]) {
     switch (index) {
         case 0:
             // setup the main menu
             al_draw_bitmap(scenes[index].bg, 0, 0, 0);
+            
             //load sprites
+            al_draw_bitmap(sprites[2].skin, sprites[2].pos.x, sprites[2].pos.y, 0);
+            al_draw_bitmap(sprites[1].skin, sprites[1].pos.x, sprites[1].pos.y, 0);
+            al_draw_bitmap(sprites[0].skin, sprites[0].pos.x, sprites[0].pos.y, 0);
 
             break;
         case 1:

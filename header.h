@@ -5,16 +5,6 @@
 #include <allegro5/allegro_font.h>
 #include <allegro5/allegro_ttf.h>
 
-//prototypes
-void clear();
-void initScene(struct Scene scenes[], int index, int &activeScene);
-void specialSceneSetup(Scene scenes[], int index);
-int loadStats(struct UserStatistics &stats);
-int saveStats(struct UserStatistics &stats);
-int rando(int index);
-void error(const char msg[]);
-void newSeals(char sealNames[], struct Scene scenes[], int sceneIndex);
-
 //*********** STRUCTS ******************************
 
 //the original seal struct, which contains all information about a seal. available via a scene
@@ -38,15 +28,17 @@ struct Scene {
     Seal seals[20];
     Position sealPositions[20]; // positions of the seals in the scene
     int rating;
-    //char bgPath[100];
     ALLEGRO_BITMAP *bg;
+    int spriteRefs[50];
     char sceneBio[200];
 };
 
 struct Sprite {
     //an index for all sprites with coordination to a certain scene
-    int type; // or something
-    bool global;
+    char nickname[50];
+    int type; // 1 = button, 2 = animal, 3 = static
+    bool global; // if global, it is not associated with a specific scene
+    bool seal; //seals behave differently
     int sceneIndex;
     ALLEGRO_BITMAP *skin;
     Position pos;
@@ -62,6 +54,7 @@ extern int activeScene;
 extern UserStatistics userStats;
 
 extern Scene scenes[20];
+extern Sprite sprites[100];
 
 //seal names
 extern char sealNames[60][50];
@@ -89,3 +82,13 @@ Scene scenes[20] = {
     // Add more scenes as needed
 };
 */
+
+//prototypes
+void clear();
+void initScene(Scene scenes[], int index, Sprite sprites[], int &activeScene);
+void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]);
+int loadStats(struct UserStatistics &stats);
+int saveStats(struct UserStatistics &stats);
+int rando(int index);
+void error(const char msg[]);
+void newSeals(char* sealNames[], struct Scene scenes[], int sceneIndex);
