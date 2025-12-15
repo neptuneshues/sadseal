@@ -31,6 +31,8 @@ struct Scene {
     ALLEGRO_BITMAP *bg;
     int spriteRefs[50];
     char sceneBio[200];
+    int width;
+    int height;
 };
 
 struct Sprite {
@@ -42,6 +44,8 @@ struct Sprite {
     int sceneIndex;
     ALLEGRO_BITMAP *skin;
     Position pos;
+    int width;
+    int height;
 };
 
 struct UserStatistics {
@@ -71,6 +75,8 @@ extern char gameVersionName[20];
 #define DISPLAY_W 2500
 #define DISPLAY_H 1500
 
+#define SCREENSIZEMODIFIER 0.5
+
 //The user's stats
 /*
 //now declared in main.cpp for time being
@@ -92,3 +98,4 @@ int saveStats(struct UserStatistics &stats);
 int rando(int index);
 void error(const char msg[]);
 void newSeals(char* sealNames[], struct Scene scenes[], int sceneIndex);
+float s(int x);

@@ -7,7 +7,7 @@
     #include <allegro5/allegro_ttf.h>   
     #include "header.h"
 
-    //"SCENES" have been declared in MAIN.CPP 
+    //"SCENES" have been defined in MAIN.CPP 
 
     //MAKE FUNCTION TO DECLARE SCENES IN HERE. CALL ON IN MAIN.CPP.
     

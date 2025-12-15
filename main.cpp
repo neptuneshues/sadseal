@@ -1,3 +1,4 @@
+//Hue Hetherington, Sad Seal Project
 #include <stdio.h>
 #include <allegro5/allegro.h>
 #include <allegro5/allegro_image.h>
@@ -20,7 +21,7 @@ int main(int argc, char *argv[]) {
     }
 
 	// Initialize display
-	display = al_create_display(DISPLAY_W, DISPLAY_H);
+	display = al_create_display(s(DISPLAY_W), s(DISPLAY_H));
 	if (!display) {
     	error("Failed to create display!");
        	return -1;
@@ -39,19 +40,23 @@ int main(int argc, char *argv[]) {
 
     //declaration of globals that require allegro functions
     Scene scenes[20] = {    
-        {"Main", 1, 0, {}, {{1, 2}, {9, 12}, {19, 220}}, 0, al_load_bitmap("assets/bg/sc0.png"), {0, 1, 2}, "The main menu of the game. First to start."},
-        {"Map", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc1.png"), {}, "The map of the campus that shows all playable scenes"},
-        {"Busstop", 0, 2, {}, {}, 0, al_load_bitmap("assets/bg/sc2.png"), {}, "A TransLink busstop. 2 seals"},
+        {"Main", 1, 0, {}, {{s(1), s(2)}, {s(9), s(12)}, {s(19), s(220)}}, 0, al_load_bitmap("assets/bg/sc0.png"), {0, 1, 2}, "The main menu of the game. First to start.", 2500, 1500},
+        {"Map", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc1.png"), {}, "The map of the campus that shows all playable scenes", 2500, 1500},
+        {"Busstop", 0, 2, {}, {}, 0, al_load_bitmap("assets/bg/sc2.png"), {}, "A TransLink busstop. 2 seals", 2500, 1500}
         
     };
 
     Sprite sprites[100] = {
-        {"credits", 1, false, false, 0, al_load_bitmap("assets/sprites/sc0/button_credits.png"), {120, 950}},
-        {"info", 1, false, false, 0, al_load_bitmap("assets/sprites/sc0/button_info.png"), {120, 800}},
-        {"map", 1, false, false, 0, al_load_bitmap("assets/sprites/sc0/button_map.png"), {120, 650}},
-        {"wordmark", 3, true, false, NULL, al_load_bitmap("assets/sprites/global/wordmark.png"), {0, 0}},
-        {"seal", 2, true, true, NULL, al_load_bitmap("assets/sprites/global/seal.png"), {0, 0}}
+        {"credits", 1, false, false, 0, al_load_bitmap("assets/sprites/sc0/button_credits.png"), /*{s(120), s(950)}, s(408), s(105)}*/{120, 950}, 408, 105},
+        {"info", 1, false, false, 0, al_load_bitmap("assets/sprites/sc0/button_info.png"), /*{s(120), s(800)}, s(408), s(105)*/{120, 800}, 408, 105},
+        {"map", 1, false, false, 0, al_load_bitmap("assets/sprites/sc0/button_map.png"), /*{s(120), s(650)}, s(408), s(105)*/{120, 650}, 408, 105},
+        {"wordmark", 3, true, false, 0, al_load_bitmap("assets/sprites/global/wordmark.png"), /*{0, 0}, s(695), s(302)*/{0, 0}, 695, 302},
+        {"seal", 2, true, true, 0, al_load_bitmap("assets/sprites/global/seal.png"), /*{0, 0}, s(433), s(378)*/{0, 0}, 433, 378}
+
+        //global variables (first boolean) do not generally use their positioning as they are usually called specially. ex, seals are called in own command and their positions are within scene array
     };
+
+    //************************************* */
 
     //beginning simulation
     printf("BEGINNING GAME: GAME VERSION %f - (%s)\n", gameVersion, gameVersionName);

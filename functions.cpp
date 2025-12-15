@@ -74,6 +74,8 @@ void initScene(Scene scenes[], int index, Sprite sprites[], int &activeScene) {
     switch (scenes[index].type) {
         case 0:
             // init seals etc
+            al_draw_bitmap(scenes[index].bg, 0, 0, 0);
+
             break;
         case 1:
             specialSceneSetup(scenes, index, sprites);
@@ -92,16 +94,25 @@ void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]) {
     switch (index) {
         case 0:
             // setup the main menu
-            al_draw_bitmap(scenes[index].bg, 0, 0, 0);
+            al_draw_scaled_bitmap(scenes[index].bg, 0, 0, scenes[index].width, scenes[index].height, 0, 0, s(scenes[index].width), s(scenes[index].height), 0);
+            
+            //al_draw_bitmap(scenes[index].bg, 0, 0, 0);
             
             //load sprites
-            al_draw_bitmap(sprites[2].skin, sprites[2].pos.x, sprites[2].pos.y, 0);
-            al_draw_bitmap(sprites[1].skin, sprites[1].pos.x, sprites[1].pos.y, 0);
-            al_draw_bitmap(sprites[0].skin, sprites[0].pos.x, sprites[0].pos.y, 0);
+            //al_draw_scaled_bitmap()
+            /*
+            al_draw_scaled_bitmap(sprites[2].skin, sprites[2].pos.x, sprites[2].pos.y, sprites[2].width, sprites[2].height, s(sprites[2].pos.x), s(sprites[2].pos.y), s(sprites[2].width), s(sprites[2].height), 0);
+            al_draw_scaled_bitmap(sprites[1].skin, sprites[1].pos.x, sprites[1].pos.y, sprites[1].width, sprites[1].height, s(sprites[1].pos.x), s(sprites[1].pos.y), s(sprites[1].width), s(sprites[1].height), 0);
+            al_draw_scaled_bitmap(sprites[0].skin, sprites[0].pos.x, sprites[0].pos.y, sprites[0].width, sprites[0].height, s(sprites[0].pos.x), s(sprites[0].pos.y), s(sprites[0].width), s(sprites[0].height), 0);
+            */
 
+            al_draw_scaled_bitmap(sprites[2].skin, 0, 0, 408, 105, s(120), s(650), s(408), s(105), 0);
+            
             break;
         case 1:
             // setup the map
+            al_draw_bitmap(scenes[index].bg, 0, 0, 0);
+            
             break;
         default:
             error("Unknown special scene index.");
@@ -148,3 +159,7 @@ void error(const char msg[]) {
     };
 }
 */
+
+float s(int x) {
+    return x * SCREENSIZEMODIFIER;
+}
