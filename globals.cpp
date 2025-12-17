@@ -16,7 +16,7 @@
     UserStatistics userStats = {100, 0};
 
     //seal names
-    char sealNames[60][50] = {
+    char sealNames[2][50] = {
         "Sammy",
         "Sally"
     };

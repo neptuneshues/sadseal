@@ -61,7 +61,7 @@ extern Scene scenes[20];
 extern Sprite sprites[100];
 
 //seal names
-extern char sealNames[60][50];
+extern char sealNames[2][50];
 
 //game information
 extern char gameTitle[50];
@@ -75,7 +75,7 @@ extern char gameVersionName[20];
 #define DISPLAY_W 2500
 #define DISPLAY_H 1500
 
-#define SCREENSIZEMODIFIER 0.5
+#define SCREENSIZEMODIFIER 1.3
 
 //The user's stats
 /*
@@ -97,5 +97,7 @@ int loadStats(struct UserStatistics &stats);
 int saveStats(struct UserStatistics &stats);
 int rando(int index);
 void error(const char msg[]);
-void newSeals(char* sealNames[], struct Scene scenes[], int sceneIndex);
+void newSeals(/*char* sealNames[], */Scene scenes[], int sceneIndex);
 float s(int x);
+void initGlobalMenu(Sprite sprites[]);
+void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex);

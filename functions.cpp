@@ -74,7 +74,9 @@ void initScene(Scene scenes[], int index, Sprite sprites[], int &activeScene) {
     switch (scenes[index].type) {
         case 0:
             // init seals etc
-            al_draw_bitmap(scenes[index].bg, 0, 0, 0);
+            al_draw_scaled_bitmap(scenes[index].bg, 0, 0, scenes[index].width, scenes[index].height, 0, 0, s(scenes[index].width), s(scenes[index].height), 0);
+            initGlobalMenu(sprites);
+            drawSeals(scenes, sprites, index);
 
             break;
         case 1:
@@ -100,13 +102,13 @@ void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]) {
             
             //load sprites
             //al_draw_scaled_bitmap()
-            /*
-            al_draw_scaled_bitmap(sprites[2].skin, sprites[2].pos.x, sprites[2].pos.y, sprites[2].width, sprites[2].height, s(sprites[2].pos.x), s(sprites[2].pos.y), s(sprites[2].width), s(sprites[2].height), 0);
-            al_draw_scaled_bitmap(sprites[1].skin, sprites[1].pos.x, sprites[1].pos.y, sprites[1].width, sprites[1].height, s(sprites[1].pos.x), s(sprites[1].pos.y), s(sprites[1].width), s(sprites[1].height), 0);
-            al_draw_scaled_bitmap(sprites[0].skin, sprites[0].pos.x, sprites[0].pos.y, sprites[0].width, sprites[0].height, s(sprites[0].pos.x), s(sprites[0].pos.y), s(sprites[0].width), s(sprites[0].height), 0);
-            */
+    
+            al_draw_scaled_bitmap(sprites[2].skin, 0, 0, sprites[2].width, sprites[2].height, s(sprites[2].pos.x), s(sprites[2].pos.y), s(sprites[2].width), s(sprites[2].height), 0);
+            al_draw_scaled_bitmap(sprites[1].skin, 0, 0, sprites[1].width, sprites[1].height, s(sprites[1].pos.x), s(sprites[1].pos.y), s(sprites[1].width), s(sprites[1].height), 0);
+            al_draw_scaled_bitmap(sprites[0].skin, 0, 0, sprites[0].width, sprites[0].height, s(sprites[0].pos.x), s(sprites[0].pos.y), s(sprites[0].width), s(sprites[0].height), 0);
 
-            al_draw_scaled_bitmap(sprites[2].skin, 0, 0, 408, 105, s(120), s(650), s(408), s(105), 0);
+
+            //al_draw_scaled_bitmap(sprites[2].skin, 0, 0, 408, 105, s(120), s(650), s(408), s(105), 0);
             
             break;
         case 1:
@@ -120,15 +122,30 @@ void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]) {
     }
 }
 
-void newSeals(char* sealNames[], Scene scenes[], int sceneIndex) {
+void initGlobalMenu(Sprite sprites[]) {
+    al_draw_scaled_bitmap(sprites[5].skin, 0, 0, sprites[5].width, sprites[5].height, s(sprites[5].pos.x), s(sprites[5].pos.y), s(sprites[5].width), s(sprites[5].height), 0);
+    al_draw_scaled_bitmap(sprites[6].skin, 0, 0, sprites[6].width, sprites[6].height, s(sprites[6].pos.x), s(sprites[6].pos.y), s(sprites[6].width), s(sprites[6].height), 0);
+}
+
+void newSeals(/*char* sealNames[], */Scene scenes[], int sceneIndex) {
     //checking if there are already seals in the scene
     if (scenes[sceneIndex].seals[0].name[0] == '\0') {
         for (int i = 0; i < scenes[sceneIndex].numSeals; i++) {
             scenes[sceneIndex].seals[i].happiness = 100;
-            strcpy(scenes[sceneIndex].seals[i].name, sealNames[rando(60)]);
+            strcpy(scenes[sceneIndex].seals[i].name, sealNames[rando(2)]);
         }
     } else {
         error("Scene already has seals assigned.");
+    }
+}
+
+void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex) {
+    
+    //if (scenes[sceneIndex].seals[0].name[0] == '\0') {
+    //    newSeals(/*(char**)sealNames, */scenes, sceneIndex);
+    //}
+    for (int i = 0; i < scenes[sceneIndex].numSeals; i++) {
+        al_draw_scaled_bitmap(sprites[4].skin, 0, 0, sprites[4].width, sprites[4].height, s(scenes[sceneIndex].sealPositions[i].x), s(scenes[sceneIndex].sealPositions[i].y), s(sprites[4].width), s(sprites[4].height), 0);
     }
 }
 
