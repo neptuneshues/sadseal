@@ -47,20 +47,20 @@ int main(int argc, char *argv[]) {
     };
 
     Sprite sprites[100] = {
-        {"credits", 1, false, false, 0, al_load_bitmap("assets/sprites/sc0/button_credits.png"), /*{s(120), s(950)}, s(408), s(105)}*/{120, 950}, 488, 105},
-        {"info", 1, false, false, 0, al_load_bitmap("assets/sprites/sc0/button_info.png"), /*{s(120), s(800)}, s(408), s(105)*/{120, 800}, 488, 105},
-        {"map", 1, false, false, 0, al_load_bitmap("assets/sprites/sc0/button_map.png"), /*{s(120), s(650)}, s(408), s(105)*/{120, 650}, 488, 105},
-        {"wordmark", 3, true, false, 0, al_load_bitmap("assets/sprites/global/wordmark.png"), /*{0, 0}, s(695), s(302)*/{0, 0}, 695, 302},
-        {"seal", 2, true, true, 0, al_load_bitmap("assets/sprites/global/seal.png"), /*{0, 0}, s(433), s(378)*/{0, 0}, 433, 378},
-        {"yell", 1, true, false, 0, al_load_bitmap("assets/sprites/global/button_yell.png"), {78, 1276}, 397, 133},
-        {"give", 1, true, false, 0, al_load_bitmap("assets/sprites/global/button_give.png"), {534, 1276}, 397, 133}
+        {"credits", 1, false, false, 0, {al_load_bitmap("assets/sprites/sc0/button_credits.png")}, /*{s(120), s(950)}, s(408), s(105)}*/{120, 950}, {{488, 105}}, false},
+        {"info", 1, false, false, 0, {al_load_bitmap("assets/sprites/sc0/button_info.png")}, /*{s(120), s(800)}, s(408), s(105)*/{120, 800}, {{488, 105}}, false},
+        {"map", 1, false, false, 0, {al_load_bitmap("assets/sprites/sc0/button_map.png")}, /*{s(120), s(650)}, s(408), s(105)*/{120, 650}, {{488, 105}}, false},
+        {"wordmark", 3, true, false, 0, {al_load_bitmap("assets/sprites/global/wordmark.png")}, /*{0, 0}, s(695), s(302)*/{0, 0}, {{695, 302}}, false},
+        {"seal", 2, true, true, 0, {al_load_bitmap("assets/sprites/global/seal.png")}, /*{0, 0}, s(433), s(378)*/{0, 0}, {{433, 378}}, false},
+        {"yell", 1, true, false, 0, {al_load_bitmap("assets/sprites/global/button_yell.png")}, {78, 1276}, {{397, 133}}, false},
+        {"give", 1, true, false, 0, {al_load_bitmap("assets/sprites/global/button_give.png")}, {534, 1276}, {{397, 133}}, false},
+        {"clicker", 3, true, false, 0, {al_load_bitmap("assets/sprites/global/clicker/frame1.png"), al_load_bitmap("assets/sprites/global/clicker/frame2.png"), al_load_bitmap("assets/sprites/global/clicker/frame3.png"), al_load_bitmap("assets/sprites/global/clicker/frame4.png")}, {0, 0}, {{165, 165}, {130, 130}, {85, 85}, {50, 50}}, true}
 
         //global variables (first boolean) do not generally use their positioning as they are usually called specially. ex, seals are called in own command and their positions are within scene array
     };
 
     //************************************* */
 
-    //beginning simulation
     printf("BEGINNING GAME: GAME VERSION %f - (%s)\n", gameVersion, gameVersionName);
 
     loadStats(userStats);

@@ -19,6 +19,11 @@ struct Position {
     float y;
 };
 
+struct WidthHeight {
+    int width;
+    int height;
+};
+
 //scene struct; contains all information about a scene, and the array of seals that populates it (if applicable)
 struct Scene {
     char name[50];
@@ -38,14 +43,14 @@ struct Scene {
 struct Sprite {
     //an index for all sprites with coordination to a certain scene
     char nickname[50];
-    int type; // 1 = button, 2 = animal, 3 = static
+    int type; // 1 = button, 2 = animal, 3 = other
     bool global; // if global, it is not associated with a specific scene
     bool seal; //seals behave differently
     int sceneIndex;
-    ALLEGRO_BITMAP *skin;
+    ALLEGRO_BITMAP *skin[10];
     Position pos;
-    int width;
-    int height;
+    WidthHeight wh[5];
+    bool animated;
 };
 
 struct UserStatistics {

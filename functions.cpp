@@ -103,9 +103,9 @@ void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]) {
             //load sprites
             //al_draw_scaled_bitmap()
     
-            al_draw_scaled_bitmap(sprites[2].skin, 0, 0, sprites[2].width, sprites[2].height, s(sprites[2].pos.x), s(sprites[2].pos.y), s(sprites[2].width), s(sprites[2].height), 0);
-            al_draw_scaled_bitmap(sprites[1].skin, 0, 0, sprites[1].width, sprites[1].height, s(sprites[1].pos.x), s(sprites[1].pos.y), s(sprites[1].width), s(sprites[1].height), 0);
-            al_draw_scaled_bitmap(sprites[0].skin, 0, 0, sprites[0].width, sprites[0].height, s(sprites[0].pos.x), s(sprites[0].pos.y), s(sprites[0].width), s(sprites[0].height), 0);
+            al_draw_scaled_bitmap(sprites[2].skin[1], 0, 0, sprites[2].wh[1].width, sprites[2].wh[1].height, s(sprites[2].pos.x), s(sprites[2].pos.y), s(sprites[2].wh[1].width), s(sprites[2].wh[1].height), 0);
+            al_draw_scaled_bitmap(sprites[1].skin[1], 0, 0, sprites[1].wh[1].width, sprites[1].wh[1].height, s(sprites[1].pos.x), s(sprites[1].pos.y), s(sprites[1].wh[1].width), s(sprites[1].wh[1].height), 0);
+            al_draw_scaled_bitmap(sprites[0].skin[1], 0, 0, sprites[0].wh[1].width, sprites[0].wh[1].height, s(sprites[0].pos.x), s(sprites[0].pos.y), s(sprites[0].wh[1].width), s(sprites[0].wh[1].height), 0);
 
 
             //al_draw_scaled_bitmap(sprites[2].skin, 0, 0, 408, 105, s(120), s(650), s(408), s(105), 0);
