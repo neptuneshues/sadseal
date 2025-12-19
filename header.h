@@ -80,7 +80,7 @@ extern char gameVersionName[20];
 #define DISPLAY_W 2500
 #define DISPLAY_H 1500
 
-#define SCREENSIZEMODIFIER 1.3
+#define SCREENSIZEMODIFIER 1
 
 //The user's stats
 /*

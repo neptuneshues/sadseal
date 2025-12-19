@@ -4,3 +4,7 @@ this is my checklist!
 
 nvm im not using this im using my google doc
 bye
+
+nvm im using this
+
+- i need to probably create a while() script in another file that is always running. it will check for button clicks. depending on activeScene, the areas of buttons will be calculated. do something with the general buttons that frequently appear - always calculate them too? bc they arent associated in scene struct array.
