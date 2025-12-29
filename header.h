@@ -35,6 +35,7 @@ struct Scene {
     int rating;
     ALLEGRO_BITMAP *bg;
     int spriteRefs[50];
+    int numSprites;
     char sceneBio[200];
     int width;
     int height;
@@ -43,14 +44,18 @@ struct Scene {
 struct Sprite {
     //an index for all sprites with coordination to a certain scene
     char nickname[50];
-    int type; // 1 = button, 2 = animal, 3 = other
+    int type; // 1 = button, 2 = animal, 3 = other, kind of redundant but whatever
     bool global; // if global, it is not associated with a specific scene
-    bool seal; //seals behave differently
-    int sceneIndex;
-    ALLEGRO_BITMAP *skin[10];
-    Position pos;
-    WidthHeight wh[5];
-    bool animated;
+    bool seal; 
+    int sceneIndex; //what scene is it tied to? 0 if global/multiple
+    int numInstances; // how many appear on screen? used for seal clones - this gets populated by initScene, its data being unique to Scene struct
+    int numCostumes;
+    ALLEGRO_BITMAP *skin[20]; // array to allow for multiple costumes (ie sad vs happy seal, or animated sprite)
+    Position pos[20]; // array, populated by initScene (different positions for instances)
+    WidthHeight wh[20]; // array for differently sized costumes
+    bool animated; // do costumes switch regularly for animation? (mostly redundant)
+    bool active; // is it active ? if it is, its sceneIndex is equal to activeScene, and it is referenced in its corresponding Scene array row, then it will be printed
+    int frame[20]; // which costume is currently being used
 };
 
 struct UserStatistics {
@@ -60,7 +65,10 @@ struct UserStatistics {
 
 //************ GLOBALS ******************************
 extern int activeScene;
+extern int calledScene; //if this changes, stuff is done and activeScene ultimately gets changed to comply.
+extern bool gameActive;
 extern UserStatistics userStats;
+extern Position ms;
 
 extern Scene scenes[20];
 extern Sprite sprites[100];
@@ -106,3 +114,4 @@ void newSeals(/*char* sealNames[], */Scene scenes[], int sceneIndex);
 float s(int x);
 void initGlobalMenu(Sprite sprites[]);
 void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex);
+void debug(const char msg[]);

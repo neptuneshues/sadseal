@@ -14,7 +14,6 @@ int main(int argc, char *argv[]) {
     ALLEGRO_DISPLAY *display = nullptr;
 
 	// Initialize Allegro
-	al_init();
     if (!al_init()) {
     	error("Failed to initialize Allegro!");
     	return -1;
@@ -36,26 +35,52 @@ int main(int argc, char *argv[]) {
     	return -1;
 	}
 
+    al_install_mouse();
+    if (!al_install_mouse()) {
+        error("Failed to install mouse.");
+    }
+
+    al_init_font_addon(); // initialize the font addon
+    al_init_ttf_addon();// initialize the ttf (True Type Font) addon
+
+    ALLEGRO_FONT *inter = al_load_ttf_font("assets/font/inter/inter.ttf", 36, 0);
+    if (!inter){
+        error("Could not load 'inter.ttf'.");
+        return -1;
+    }
+
+    ALLEGRO_FONT *podkova = al_load_ttf_font("assets/font/podkova/podkova.ttf", 36, 0);
+    if (!podkova){
+        error("Could not load 'podkova.ttf'.");
+        return -1;
+    }
+
+    ALLEGRO_MOUSE_STATE mouse;
+    //ALLEGRO_EVENT_QUEUE *queue = al_create_event_queue();
+    //al_register_event_source(queue, al_get_mouse_event_source());
+
     //************************************** */
 
     //declaration of globals that require allegro functions
+    //please put list of sprites in order of visual heirarchy (background to foreground) -- ie do not put background (8) last
     Scene scenes[20] = {    
-        {"Main", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc0.png"), {0, 1, 2}, "The main menu of the game. First to start.", 2500, 1500},
-        {"Map", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc1.png"), {}, "The map of the campus that shows all playable scenes", 2500, 1500},
-        {"Busstop", 0, 2, {}, {{s(1), s(2)}, {s(9), s(12)}, {s(19), s(220)}}, 0, al_load_bitmap("assets/bg/sc2.png"), {}, "A TransLink busstop. 2 seals", 2500, 1500}
-        
+        {"Main", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc0.png"), {8, 0, 1, 2}, 4, "The main menu of the game. First to start.", 2500, 1500},
+        {"Map", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc1.png"), {8}, 1, "The map of the campus that shows all playable scenes", 2500, 1500},
+        {"Busstop", 0, 2, {}, {{1146, 800}, {1698, 806}}, 0, al_load_bitmap("assets/bg/sc2.png"), {8}, 1, "A TransLink busstop. 2 seals", 2500, 1500},
+        {"stupid test scene", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc3.png"), {8, 9}, 2, "A scene for testing purposes.", 2500, 1500}
     };
 
     Sprite sprites[100] = {
-        {"credits", 1, false, false, 0, {al_load_bitmap("assets/sprites/sc0/button_credits.png")}, /*{s(120), s(950)}, s(408), s(105)}*/{120, 950}, {{488, 105}}, false},
-        {"info", 1, false, false, 0, {al_load_bitmap("assets/sprites/sc0/button_info.png")}, /*{s(120), s(800)}, s(408), s(105)*/{120, 800}, {{488, 105}}, false},
-        {"map", 1, false, false, 0, {al_load_bitmap("assets/sprites/sc0/button_map.png")}, /*{s(120), s(650)}, s(408), s(105)*/{120, 650}, {{488, 105}}, false},
-        {"wordmark", 3, true, false, 0, {al_load_bitmap("assets/sprites/global/wordmark.png")}, /*{0, 0}, s(695), s(302)*/{0, 0}, {{695, 302}}, false},
-        {"seal", 2, true, true, 0, {al_load_bitmap("assets/sprites/global/seal.png")}, /*{0, 0}, s(433), s(378)*/{0, 0}, {{433, 378}}, false},
-        {"yell", 1, true, false, 0, {al_load_bitmap("assets/sprites/global/button_yell.png")}, {78, 1276}, {{397, 133}}, false},
-        {"give", 1, true, false, 0, {al_load_bitmap("assets/sprites/global/button_give.png")}, {534, 1276}, {{397, 133}}, false},
-        {"clicker", 3, true, false, 0, {al_load_bitmap("assets/sprites/global/clicker/frame1.png"), al_load_bitmap("assets/sprites/global/clicker/frame2.png"), al_load_bitmap("assets/sprites/global/clicker/frame3.png"), al_load_bitmap("assets/sprites/global/clicker/frame4.png")}, {0, 0}, {{165, 165}, {130, 130}, {85, 85}, {50, 50}}, true}
-
+        {"credits", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_credits.png")}, {{120, 950}}, {{488, 105}}, false, false, {0}},
+        {"info", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_info.png")}, {{120, 800}}, {{488, 105}}, false, false, {0}},
+        {"map", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_map.png")}, {{120, 650}}, {{488, 105}}, false, false, {0}},
+        {"wordmark", 3, true, false, 0, 1, 1, {al_load_bitmap("assets/sprites/global/wordmark.png")}, {{0, 0}}, {{695, 302}}, false, false},
+        {"seal", 2, true, true, 0, 0 ,1 ,{al_load_bitmap("assets/sprites/global/seal/f1.png"), al_load_bitmap("assets/sprites/global/seal/f2.png")}, {{0 ,0}}, {{433 ,378}}, false ,false ,{0}},
+        {"yell", 1 ,true ,false ,0 , 1, 1, {al_load_bitmap("assets/sprites/global/button_yell.png")}, {{78 ,1276}} ,{{397 ,133}} ,false ,false,{0}},
+        {"give", 1, true, false, 0, 1, 1, {al_load_bitmap("assets/sprites/global/button_give.png")}, {{534, 1276}}, {{397, 133}}, false, false, {0}},
+        {"clicker", 3, true, false, 0, 1, 4, {al_load_bitmap("assets/sprites/global/clicker/f1.png"), al_load_bitmap("assets/sprites/global/clicker/f2.png"), al_load_bitmap("assets/sprites/global/clicker/f3.png"), al_load_bitmap("assets/sprites/global/clicker/f4.png")}, {{0, 0}}, {{165, 165}, {130, 130}, {85, 85}, {50, 50}}, true, true, {0}}, // clicker acts very differently. its position is always equal to that of the mouse.
+        {"bg", 3, false, false, 0, 1, 4, {al_load_bitmap("assets/bg/sc0.png"), al_load_bitmap("assets/bg/sc1.png"), al_load_bitmap("assets/bg/sc2.png"), al_load_bitmap("assets/bg/sc3.png")}, {{0, 0}}, {{2500, 1500}}, false, false, {0}},
+        {"multiple instance testing", 3, false, false, 3, 2, 2, {al_load_bitmap("assets/other/block/f1.png"), al_load_bitmap("assets/other/block/f2.png")}, {{100, 100}, {400, 400}}, {{400, 400}, {400, 400}}, false, false, {0, 1}}
         //global variables (first boolean) do not generally use their positioning as they are usually called specially. ex, seals are called in own command and their positions are within scene array
     };
 
@@ -66,11 +91,106 @@ int main(int argc, char *argv[]) {
     loadStats(userStats);
     printf("User Statistics Loaded: Happiness %d, Seals Cured %d\n", userStats.happiness, userStats.sealsCured);
 
+    gameActive = true;
+
     //initialize main menu (sc0)
-    initScene(scenes, 2, sprites, activeScene);
+    calledScene = 0;
+
+    int tempCounter = 0;
+
+    while(gameActive) {
+        if (tempCounter > 600) {
+            gameActive = false;
+        }
+        
+        //looking for variable changes
+        if (calledScene != activeScene) {
+            initScene(scenes, calledScene, sprites, activeScene);
+        }
+
+        /*
+        - gathers data from scene, number of sprites and their references
+        - checks if sprites are active
+        - checks for # of instances and frame #
+        - prints*/
+
+        //mouse cursor***********************************
+        /*
+        - movements tracking
+        - hitbox detection
+            - hover
+            - click
+        or something like that
+        */
+
+        al_get_mouse_state(&mouse);
+        sprites[7].pos[0].x = s((int)mouse.x);
+        sprites[7].pos[0].y = s((int)mouse.y);
+        printf("DEBUG: Mouse position at (%.2f, %.2f)\n", sprites[7].pos[0].x, sprites[7].pos[0].y);
+
+        //sprites references in scene details
+        for (int i = 0; i < scenes[activeScene].numSprites; i++) {
+            int spriteID;
+            int frame;
+            int numInstances;
+            if (sprites[scenes[activeScene].spriteRefs[i]].active) {
+                spriteID = scenes[activeScene].spriteRefs[i];
+                numInstances = sprites[spriteID].numInstances;
+                for (int j = 0; j < numInstances; j++) {
+                    frame = sprites[spriteID].frame[j];
+                    if (scenes[activeScene].spriteRefs[j] == -1) {
+                        printf("%d:", j);
+                        error("Scene sprite indexed in scene array has no instances to print.");
+                    }
+                    printf("DEBUG: Drawing sprite '%s' (ID %d), instance %d at position (%.2f, %.2f) with size (%d x %d) using frame %d\n", sprites[spriteID].nickname, spriteID, j, sprites[spriteID].pos[j].x, sprites[spriteID].pos[j].y, sprites[spriteID].wh[j].width, sprites[spriteID].wh[j].height, frame);
+                    al_draw_scaled_bitmap(sprites[spriteID].skin[frame], 0, 0, sprites[spriteID].wh[j].width, sprites[spriteID].wh[j].height, s(sprites[spriteID].pos[j].x), s(sprites[spriteID].pos[j].y), s(sprites[spriteID].wh[j].width), s(sprites[spriteID].wh[j].height), 0);
+                }
+            } else {
+                debug("Scene sprite indexed in scene array not considered \"active\" within sprite array.");
+            }
+        }
+
+        //active global sprites
+        for (int i = 0; i < 100; i++) {
+            if (sprites[i].global && sprites[i].active) {
+                int spriteID = i;
+                int numInstances = sprites[spriteID].numInstances;
+                for (int j = 0; j < numInstances; j++) {
+                    int frame = sprites[i].frame[j];
+                    if (scenes[activeScene].spriteRefs[j] == -1) {
+                        printf("%d:", j);
+                        error("Scene sprite indexed in scene array has no instances to print.");
+                    }
+                    printf("DEBUG: Drawing sprite '%s' (ID %d), instance %d at position (%.2f, %.2f) with size (%d x %d) using frame %d\n", sprites[spriteID].nickname, spriteID, j, sprites[spriteID].pos[j].x, sprites[spriteID].pos[j].y, sprites[spriteID].wh[j].width, sprites[spriteID].wh[j].height, frame);
+                    al_draw_scaled_bitmap(sprites[spriteID].skin[frame], 0, 0, sprites[spriteID].wh[j].width, sprites[spriteID].wh[j].height, s(sprites[spriteID].pos[j].x), s(sprites[spriteID].pos[j].y), s(sprites[spriteID].wh[j].width), s(sprites[spriteID].wh[j].height), 0);
+                }
+            }
+        }
+
+        //rendering of non-sprites, text (how 2 set up?)
+
+        al_flip_display();
+        //if has collective global sprites (add boolean), then print
+
+        tempCounter++;
+        
+        //game loop placeholder
+        //what even happens in the game loop???
+        //- input handling
+        //- scene updating
+        //- rendering
+    }
+
+    //planning:
+    /* while loop will run continously, look for certain triggers such as:
+    var changes: if calledScene changes, then initScene is called on.
+    mouse: if the mouse is clicked down, it will trigger mouse cursor but also a collective sprite-clicked function, that selects based on the hitbox what sprite is being clicked and then perform specific code for that button. possibly could have collective "button" code. or not.
+    -- then always update certain vars such as userStats. */
+
+    printf("game is ending! probably!");
 
     //wait for 20 seconds
-    al_rest(20.0);
+    al_rest(5.0);
 
     // Free up memory taken by display.
     al_destroy_display(display);

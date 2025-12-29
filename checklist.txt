@@ -8,3 +8,11 @@ bye
 nvm im using this
 
 - i need to probably create a while() script in another file that is always running. it will check for button clicks. depending on activeScene, the areas of buttons will be calculated. do something with the general buttons that frequently appear - always calculate them too? bc they arent associated in scene struct array.
+
+- new structure:
+- concept: frames.
+- sprites array with show/hide values.
+- initScene just sets those show/hide values and does logic.
+- actual draw frames function draws the frame.
+- hitbox functions allow for button clicks
+- all done in while() loop

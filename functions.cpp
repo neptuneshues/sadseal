@@ -68,13 +68,16 @@ int saveStats(UserStatistics &stats) {
     return 0;
 }
 
+//rewrite to configure show/hide values for sprites instead of drawing them
 void initScene(Scene scenes[], int index, Sprite sprites[], int &activeScene) {
     clear();
-    activeScene = index;
+    printf("DEBUG: initScene called with index=%d, scene name='%s'\n", index, scenes[index].name);
     switch (scenes[index].type) {
-        case 0:
-            // init seals etc
-            al_draw_scaled_bitmap(scenes[index].bg, 0, 0, scenes[index].width, scenes[index].height, 0, 0, s(scenes[index].width), s(scenes[index].height), 0);
+        case 0: // playable scene
+
+            sprites[8].active = true;
+            sprites[8].frame[0] = index;
+            
             initGlobalMenu(sprites);
             drawSeals(scenes, sprites, index);
 
@@ -89,32 +92,33 @@ void initScene(Scene scenes[], int index, Sprite sprites[], int &activeScene) {
             error("Unknown scene type.");
             break;
     }
-    al_flip_display();  // Show the drawn content
+    activeScene = index;
+    al_flip_display(); 
 }
 
 void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]) {
+    printf("DEBUG: specialSceneSetup called for index=%d, name='%s'\n", index, scenes[index].name);
     switch (index) {
         case 0:
-            // setup the main menu
-            al_draw_scaled_bitmap(scenes[index].bg, 0, 0, scenes[index].width, scenes[index].height, 0, 0, s(scenes[index].width), s(scenes[index].height), 0);
-            
-            //al_draw_bitmap(scenes[index].bg, 0, 0, 0);
-            
-            //load sprites
-            //al_draw_scaled_bitmap()
-    
-            al_draw_scaled_bitmap(sprites[2].skin[0], 0, 0, sprites[2].wh[0].width, sprites[2].wh[0].height, s(sprites[2].pos.x), s(sprites[2].pos.y), s(sprites[2].wh[0].width), s(sprites[2].wh[0].height), 0);
-            al_draw_scaled_bitmap(sprites[1].skin[0], 0, 0, sprites[1].wh[0].width, sprites[1].wh[0].height, s(sprites[1].pos.x), s(sprites[1].pos.y), s(sprites[1].wh[0].width), s(sprites[1].wh[0].height), 0);
-            al_draw_scaled_bitmap(sprites[0].skin[0], 0, 0, sprites[0].wh[0].width, sprites[0].wh[0].height, s(sprites[0].pos.x), s(sprites[0].pos.y), s(sprites[0].wh[0].width), s(sprites[0].wh[0].height), 0);
-
-
-            //al_draw_scaled_bitmap(sprites[2].skin, 0, 0, 408, 105, s(120), s(650), s(408), s(105), 0);
-            
+            sprites[8].active = true;
+            sprites[8].frame[0] = index;
+            sprites[2].active = true;
+            sprites[1].active = true;
+            sprites[0].active = true;
             break;
         case 1:
             // setup the map
-            al_draw_bitmap(scenes[index].bg, 0, 0, 0);
-            
+            printf("DEBUG: setting bg sprite frame to %d for map\n", index);
+            sprites[8].active = true;
+            sprites[8].frame[0] = index;
+            sprites[0].active = true;
+            //sprite[spritesformap].active = true;
+            break;
+        case 3:
+            printf("DEBUG: setting bg sprite frame to %d for map\n", index);
+            sprites[8].active = true;
+            sprites[8].frame[0] = index;
+            sprites[9].active = true;
             break;
         default:
             error("Unknown special scene index.");
@@ -123,8 +127,8 @@ void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]) {
 }
 
 void initGlobalMenu(Sprite sprites[]) {
-    al_draw_scaled_bitmap(sprites[5].skin[0], 0, 0, sprites[5].wh[0].width, sprites[5].wh[0].height, s(sprites[5].pos.x), s(sprites[5].pos.y), s(sprites[5].wh[0].width), s(sprites[5].wh[0].height), 0);
-    al_draw_scaled_bitmap(sprites[6].skin[0], 0, 0, sprites[6].wh[0].width, sprites[6].wh[0].height, s(sprites[6].pos.x), s(sprites[6].pos.y), s(sprites[6].wh[0].width), s(sprites[6].wh[0].height), 0);
+    sprites[5].active = true;
+    sprites[6].active = true;
 }
 
 void newSeals(/*char* sealNames[], */Scene scenes[], int sceneIndex) {
@@ -139,13 +143,20 @@ void newSeals(/*char* sealNames[], */Scene scenes[], int sceneIndex) {
     }
 }
 
+//this functions only sets up seals. it does not actually use any al_draw functions.
 void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex) {
-    
-    //if (scenes[sceneIndex].seals[0].name[0] == '\0') {
-    //    newSeals(/*(char**)sealNames, */scenes, sceneIndex);
-    //}
+    if (scenes[sceneIndex].seals[0].name[0] == '\0') {
+        newSeals(scenes, sceneIndex);
+    }
     for (int i = 0; i < scenes[sceneIndex].numSeals; i++) {
-        al_draw_scaled_bitmap(sprites[4].skin[0], 0, 0, sprites[4].wh[0].width, sprites[4].wh[0].height, s(scenes[sceneIndex].sealPositions[i].x), s(scenes[sceneIndex].sealPositions[i].y), s(sprites[4].wh[0].width), s(sprites[4].wh[0].height), 0);
+        //setup seal sprites
+        sprites[4].active = true;
+        sprites[4].numInstances = scenes[sceneIndex].numSeals;
+        sprites[4].pos[i] = scenes[sceneIndex].sealPositions[i];
+        sprites[4].wh[i] = sprites[4].wh[0]; //duplicating reg. size
+        sprites[4].frame[i] = 0; //default costume
+        // ADD MORE LOGIC ------------------------------------------------
+        //al_draw_scaled_bitmap(sprites[4].skin[0], 0, 0, sprites[4].wh[0].width, sprites[4].wh[0].height, s(scenes[sceneIndex].sealPositions[i].x), s(scenes[sceneIndex].sealPositions[i].y), s(sprites[4].wh[0].width), s(sprites[4].wh[0].height), 0);
     }
 }
 
@@ -158,6 +169,10 @@ int rando(int index) {
 
 void error(const char msg[]) {
     printf("ERROR: %s\n", msg);
+}
+
+void debug(const char msg[]) {
+    printf("DEBUG: %s\n", msg);
 }
 
 /*void loadBitmaps() {
