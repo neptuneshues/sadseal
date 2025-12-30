@@ -160,6 +160,17 @@ void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex) {
     }
 }
 
+void visReact(Sprite sprites[], int spriteIndex) {
+    switch (sprites[spriteIndex].type) {
+        //button
+        case 1: if (sprites[spriteIndex].skin[1] != NULL) {
+                    sprites[spriteIndex].frame[0] = 1;
+                } else {
+                    error("No second skin for button upon hover.");
+                }
+    }
+}
+
 //void (load) gameUI()
 // for reg playable scenes
 

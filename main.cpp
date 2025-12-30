@@ -25,6 +25,11 @@ int main(int argc, char *argv[]) {
     	error("Failed to create display!");
        	return -1;
 	}
+
+    al_hide_mouse_cursor(display);
+    if (!al_hide_mouse_cursor(display)) {
+        error("Failed to hide mouse cursor.");
+    }
  	
     //set window title
     al_set_window_title(display, "Sad Seal");
@@ -56,8 +61,6 @@ int main(int argc, char *argv[]) {
     }
 
     ALLEGRO_MOUSE_STATE mouse;
-    //ALLEGRO_EVENT_QUEUE *queue = al_create_event_queue();
-    //al_register_event_source(queue, al_get_mouse_event_source());
 
     //************************************** */
 
@@ -75,14 +78,16 @@ int main(int argc, char *argv[]) {
         {"info", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_info.png")}, {{120, 800}}, {{488, 105}}, false, false, {0}},
         {"map", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_map.png")}, {{120, 650}}, {{488, 105}}, false, false, {0}},
         {"wordmark", 3, true, false, 0, 1, 1, {al_load_bitmap("assets/sprites/global/wordmark.png")}, {{0, 0}}, {{695, 302}}, false, false},
-        {"seal", 2, true, true, 0, 0 ,1 ,{al_load_bitmap("assets/sprites/global/seal/f1.png"), al_load_bitmap("assets/sprites/global/seal/f2.png")}, {{0 ,0}}, {{433 ,378}}, false ,false ,{0}},
-        {"yell", 1 ,true ,false ,0 , 1, 1, {al_load_bitmap("assets/sprites/global/button_yell.png")}, {{78 ,1276}} ,{{397 ,133}} ,false ,false,{0}},
-        {"give", 1, true, false, 0, 1, 1, {al_load_bitmap("assets/sprites/global/button_give.png")}, {{534, 1276}}, {{397, 133}}, false, false, {0}},
+        {"seal", 2, true, true, 0, 0, 2,{al_load_bitmap("assets/sprites/global/seal/f1.png"), al_load_bitmap("assets/sprites/global/seal/f2.png")}, {{0 ,0}}, {{433 ,378}}, false ,false ,{0}},
+        {"yell", 1 ,true ,false ,0 , 1, 2, {al_load_bitmap("assets/sprites/global/button_yell/f1.png"), al_load_bitmap("assets/sprites/global/button_yell/f2.png")}, {{78 ,1276}} ,{{397 ,133}} ,false ,false,{0}},
+        {"give", 1, true, false, 0, 1, 2, {al_load_bitmap("assets/sprites/global/button_give/f1.png"), al_load_bitmap("assets/sprites/global/button_give/f2.png")}, {{534, 1276}}, {{397, 133}}, false, false, {0}},
         {"clicker", 3, true, false, 0, 1, 4, {al_load_bitmap("assets/sprites/global/clicker/f1.png"), al_load_bitmap("assets/sprites/global/clicker/f2.png"), al_load_bitmap("assets/sprites/global/clicker/f3.png"), al_load_bitmap("assets/sprites/global/clicker/f4.png")}, {{0, 0}}, {{165, 165}, {130, 130}, {85, 85}, {50, 50}}, true, true, {0}}, // clicker acts very differently. its position is always equal to that of the mouse.
         {"bg", 3, false, false, 0, 1, 4, {al_load_bitmap("assets/bg/sc0.png"), al_load_bitmap("assets/bg/sc1.png"), al_load_bitmap("assets/bg/sc2.png"), al_load_bitmap("assets/bg/sc3.png")}, {{0, 0}}, {{2500, 1500}}, false, false, {0}},
         {"multiple instance testing", 3, false, false, 3, 2, 2, {al_load_bitmap("assets/other/block/f1.png"), al_load_bitmap("assets/other/block/f2.png")}, {{100, 100}, {400, 400}}, {{400, 400}, {400, 400}}, false, false, {0, 1}}
         //global variables (first boolean) do not generally use their positioning as they are usually called specially. ex, seals are called in own command and their positions are within scene array
     };
+
+    // add "invisible" boolean for cursor
 
     //************************************* */
 
@@ -94,12 +99,18 @@ int main(int argc, char *argv[]) {
     gameActive = true;
 
     //initialize main menu (sc0)
-    calledScene = 0;
+    calledScene = 2;
 
     int tempCounter = 0;
 
+    bool mouseWasDown = false;
+    bool mouseClicked = false;
+
+    bool hovering;
+    int hoverID;
+
     while(gameActive) {
-        if (tempCounter > 600) {
+        if (tempCounter > 1500) {
             gameActive = false;
         }
         
@@ -115,18 +126,48 @@ int main(int argc, char *argv[]) {
         - prints*/
 
         //mouse cursor***********************************
-        /*
-        - movements tracking
-        - hitbox detection
-            - hover
-            - click
-        or something like that
-        */
 
         al_get_mouse_state(&mouse);
-        sprites[7].pos[0].x = s((int)mouse.x);
-        sprites[7].pos[0].y = s((int)mouse.y);
+        sprites[7].pos[0].x = ((int)mouse.x / SCREENSIZEMODIFIER) - (sprites[7].wh[0].width / 2);
+        sprites[7].pos[0].y = ((int)mouse.y / SCREENSIZEMODIFIER) - (sprites[7].wh[0].height / 2);
         printf("DEBUG: Mouse position at (%.2f, %.2f)\n", sprites[7].pos[0].x, sprites[7].pos[0].y);
+
+        bool mouseDown = mouse.buttons & 1;   // left mouse button
+        if (mouseDown && mouseDown && !mouseWasDown) {
+            mouseClicked = true;
+        }
+
+        if (mouseClicked) {
+            if (hovering) {
+                //reaction with hoverID
+            }
+        }
+
+        for (int i = 0; i < 100; i++) {
+            if (sprites[i].active && (sprites[i].sceneIndex == activeScene || sprites[i].global == true)) {
+                for (int j = 0; j < sprites[j].numInstances; j++) {
+                    //add condition for click
+                    if (((sprites[7].pos[0].x > sprites[i].pos[j].x) && (sprites[7].pos[0].x < sprites[i].pos[j].x + sprites[i].wh[j].width)) && ((sprites[7].pos[0].y > sprites[i].pos[j].y) && (sprites[7].pos[0].y < sprites[i].pos[j].y + sprites[i].wh[j].height))) {
+                        hovering = true;
+                        hoverID = i;
+                        printf("HIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIH");
+                        sprites[4].active = true;
+                        //visReact(sprites, i);
+                        //cannot use hover, too complicateed. only darken upon click.
+                        //what would vis react even do im crine
+                        // must add heirarchy, to decide who gets the appreciation if there are overlapping sprites
+                    } else {
+                        hovering = false;
+                        hoverID = NULL;
+                    }
+                }
+            } else {
+                hovering = false;
+                hoverID = NULL;
+            }
+        }
+
+        /************************************************************ */
 
         //sprites references in scene details
         for (int i = 0; i < scenes[activeScene].numSprites; i++) {
@@ -171,6 +212,8 @@ int main(int argc, char *argv[]) {
 
         al_flip_display();
         //if has collective global sprites (add boolean), then print
+
+        mouseWasDown = mouseDown;
 
         tempCounter++;
         

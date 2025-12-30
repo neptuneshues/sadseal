@@ -88,7 +88,7 @@ extern char gameVersionName[20];
 #define DISPLAY_W 2500
 #define DISPLAY_H 1500
 
-#define SCREENSIZEMODIFIER 1
+#define SCREENSIZEMODIFIER 0.5
 
 //The user's stats
 /*
@@ -115,3 +115,4 @@ float s(int x);
 void initGlobalMenu(Sprite sprites[]);
 void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex);
 void debug(const char msg[]);
+void visReact(Sprite sprites[], int spriteIndex);
