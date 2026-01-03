@@ -26,10 +26,12 @@ int main(int argc, char *argv[]) {
        	return -1;
 	}
 
+    /*
     al_hide_mouse_cursor(display);
     if (!al_hide_mouse_cursor(display)) {
         error("Failed to hide mouse cursor.");
     }
+    */
  	
     //set window title
     al_set_window_title(display, "Sad Seal");
@@ -62,6 +64,14 @@ int main(int argc, char *argv[]) {
 
     ALLEGRO_MOUSE_STATE mouse;
 
+    // Create event queue and timer for FPS control
+    ALLEGRO_EVENT_QUEUE *event_queue = al_create_event_queue();
+    ALLEGRO_TIMER *timer = al_create_timer(1.0 / 60.0);  // 60 FPS cap
+    
+    al_register_event_source(event_queue, al_get_mouse_event_source());
+    al_register_event_source(event_queue, al_get_timer_event_source(timer));
+    al_start_timer(timer);
+
     //************************************** */
 
     //declaration of globals that require allegro functions
@@ -74,16 +84,16 @@ int main(int argc, char *argv[]) {
     };
 
     Sprite sprites[100] = {
-        {"credits", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_credits.png")}, {{120, 950}}, {{488, 105}}, false, false, {0}},
-        {"info", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_info.png")}, {{120, 800}}, {{488, 105}}, false, false, {0}},
-        {"map", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_map.png")}, {{120, 650}}, {{488, 105}}, false, false, {0}},
-        {"wordmark", 3, true, false, 0, 1, 1, {al_load_bitmap("assets/sprites/global/wordmark.png")}, {{0, 0}}, {{695, 302}}, false, false},
-        {"seal", 2, true, true, 0, 0, 2,{al_load_bitmap("assets/sprites/global/seal/f1.png"), al_load_bitmap("assets/sprites/global/seal/f2.png")}, {{0 ,0}}, {{433 ,378}}, false ,false ,{0}},
-        {"yell", 1 ,true ,false ,0 , 1, 2, {al_load_bitmap("assets/sprites/global/button_yell/f1.png"), al_load_bitmap("assets/sprites/global/button_yell/f2.png")}, {{78 ,1276}} ,{{397 ,133}} ,false ,false,{0}},
-        {"give", 1, true, false, 0, 1, 2, {al_load_bitmap("assets/sprites/global/button_give/f1.png"), al_load_bitmap("assets/sprites/global/button_give/f2.png")}, {{534, 1276}}, {{397, 133}}, false, false, {0}},
-        {"clicker", 3, true, false, 0, 1, 4, {al_load_bitmap("assets/sprites/global/clicker/f1.png"), al_load_bitmap("assets/sprites/global/clicker/f2.png"), al_load_bitmap("assets/sprites/global/clicker/f3.png"), al_load_bitmap("assets/sprites/global/clicker/f4.png")}, {{0, 0}}, {{165, 165}, {130, 130}, {85, 85}, {50, 50}}, true, true, {0}}, // clicker acts very differently. its position is always equal to that of the mouse.
-        {"bg", 3, false, false, 0, 1, 4, {al_load_bitmap("assets/bg/sc0.png"), al_load_bitmap("assets/bg/sc1.png"), al_load_bitmap("assets/bg/sc2.png"), al_load_bitmap("assets/bg/sc3.png")}, {{0, 0}}, {{2500, 1500}}, false, false, {0}},
-        {"multiple instance testing", 3, false, false, 3, 2, 2, {al_load_bitmap("assets/other/block/f1.png"), al_load_bitmap("assets/other/block/f2.png")}, {{100, 100}, {400, 400}}, {{400, 400}, {400, 400}}, false, false, {0, 1}}
+        {"credits", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_credits/f1.png"), al_load_bitmap("assets/sprites/sc0/button_credits/f2.png")}, {{120, 950}}, {{488, 105}}, false, false, {0}, false},
+        {"info", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_info/f1.png"), al_load_bitmap("assets/sprites/sc0/button_info/f2.png")}, {{120, 800}}, {{488, 105}}, false, false, {0}, false},
+        {"map", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_map/f1.png"), al_load_bitmap("assets/sprites/sc0/button_map/f2.png")}, {{120, 650}}, {{488, 105}}, false, false, {0}, false},
+        {"wordmark", 3, true, false, 0, 1, 1, {al_load_bitmap("assets/sprites/global/wordmark.png")}, {{0, 0}}, {{695, 302}}, false, false, {0}, true},
+        {"seal", 2, true, true, 0, 0, 2,{al_load_bitmap("assets/sprites/global/seal/f1.png"), al_load_bitmap("assets/sprites/global/seal/f2.png")}, {{0 ,0}}, {{433 ,378}}, false ,false ,{0}, false},
+        {"yell", 1 ,true ,false ,0 , 1, 2, {al_load_bitmap("assets/sprites/global/button_yell/f1.png"), al_load_bitmap("assets/sprites/global/button_yell/f2.png")}, {{78 ,1276}} ,{{397 ,133}} ,false ,false,{0}, false},
+        {"give", 1, true, false, 0, 1, 2, {al_load_bitmap("assets/sprites/global/button_give/f1.png"), al_load_bitmap("assets/sprites/global/button_give/f2.png")}, {{534, 1276}}, {{397, 133}}, false, false, {0}, false},
+        {"clicker", 3, false, false, 0, 1, 4, {al_load_bitmap("assets/sprites/global/clicker/f1.png"), al_load_bitmap("assets/sprites/global/clicker/f2.png"), al_load_bitmap("assets/sprites/global/clicker/f3.png"), al_load_bitmap("assets/sprites/global/clicker/f4.png")}, {{0, 0}}, {{165, 165}, {130, 130}, {85, 85}, {50, 50}}, true, true, {0}, true}, // clicker acts very differently. its position is always equal to that of the mouse.
+        {"bg", 3, false, false, 0, 1, 4, {al_load_bitmap("assets/bg/sc0.png"), al_load_bitmap("assets/bg/sc1.png"), al_load_bitmap("assets/bg/sc2.png"), al_load_bitmap("assets/bg/sc3.png")}, {{0, 0}}, {{2500, 1500}}, false, false, {0}, true},
+        {"multiple instance testing", 3, false, false, 3, 2, 2, {al_load_bitmap("assets/other/block/f1.png"), al_load_bitmap("assets/other/block/f2.png")}, {{100, 100}, {400, 400}}, {{400, 400}, {400, 400}}, false, false, {0, 1}, false}
         //global variables (first boolean) do not generally use their positioning as they are usually called specially. ex, seals are called in own command and their positions are within scene array
     };
 
@@ -106,114 +116,128 @@ int main(int argc, char *argv[]) {
     bool mouseWasDown = false;
     bool mouseClicked = false;
 
-    bool hovering;
-    int hoverID;
+    bool hovering = false;
+    bool prevHovering = false;
+    int hoverID = -1;
+    int hoverIDinst = -1;
+    int prevHoverID = -1;  // Track previous hover target for revert
+    bool redraw = true;
+
+    //*************************************** */
 
     while(gameActive) {
-        if (tempCounter > 1500) {
+        ALLEGRO_EVENT ev;
+        al_wait_for_event(event_queue, &ev);
+        
+        if (tempCounter > 500000) {
             gameActive = false;
         }
         
-        //looking for variable changes
+        //looking for scene change
         if (calledScene != activeScene) {
             initScene(scenes, calledScene, sprites, activeScene);
+            redraw = true;
         }
 
-        /*
-        - gathers data from scene, number of sprites and their references
-        - checks if sprites are active
-        - checks for # of instances and frame #
-        - prints*/
-
-        //mouse cursor***********************************
-
-        al_get_mouse_state(&mouse);
-        sprites[7].pos[0].x = ((int)mouse.x / SCREENSIZEMODIFIER) - (sprites[7].wh[0].width / 2);
-        sprites[7].pos[0].y = ((int)mouse.y / SCREENSIZEMODIFIER) - (sprites[7].wh[0].height / 2);
-        printf("DEBUG: Mouse position at (%.2f, %.2f)\n", sprites[7].pos[0].x, sprites[7].pos[0].y);
-
-        bool mouseDown = mouse.buttons & 1;   // left mouse button
-        if (mouseDown && mouseDown && !mouseWasDown) {
-            mouseClicked = true;
-        }
-
-        if (mouseClicked) {
-            if (hovering) {
-                //reaction with hoverID
+        //events
+        if (ev.type == ALLEGRO_EVENT_TIMER) {
+            redraw = true;
+        } else if (ev.type == ALLEGRO_EVENT_MOUSE_BUTTON_DOWN) {
+            if (ev.mouse.button & 1) {
+                mouseClicked = true;
             }
         }
 
+        //mouse cursor***********************************
+        al_get_mouse_state(&mouse);
+        sprites[7].pos[0].x = ((int)mouse.x / SCREENSIZEMODIFIER) - (sprites[7].wh[0].width / 2);
+        sprites[7].pos[0].y = ((int)mouse.y / SCREENSIZEMODIFIER) - (sprites[7].wh[0].height / 2);
+
+        prevHovering = hovering;
+        prevHoverID = hoverID;  // Save previous hover target before resetting
+        hovering = false;
+        hoverID = -1;
+        hoverIDinst = -1;
+
+        // Always check hover state every frame (cheap operation)
         for (int i = 0; i < 100; i++) {
-            if (sprites[i].active && (sprites[i].sceneIndex == activeScene || sprites[i].global == true)) {
-                for (int j = 0; j < sprites[j].numInstances; j++) {
+            if (sprites[i].active && (sprites[i].sceneIndex == activeScene || sprites[i].global == true) && sprites[i].invisible == false) {
+                for (int j = 0; j < sprites[i].numInstances; j++) {
                     //add condition for click
                     if (((sprites[7].pos[0].x > sprites[i].pos[j].x) && (sprites[7].pos[0].x < sprites[i].pos[j].x + sprites[i].wh[j].width)) && ((sprites[7].pos[0].y > sprites[i].pos[j].y) && (sprites[7].pos[0].y < sprites[i].pos[j].y + sprites[i].wh[j].height))) {
                         hovering = true;
                         hoverID = i;
-                        printf("HIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIHHIHIHIHIHIHIHIHIHIH");
-                        sprites[4].active = true;
-                        //visReact(sprites, i);
-                        //cannot use hover, too complicateed. only darken upon click.
-                        //what would vis react even do im crine
-                        // must add heirarchy, to decide who gets the appreciation if there are overlapping sprites
-                    } else {
-                        hovering = false;
-                        hoverID = NULL;
+                        hoverIDinst = j;
+                        break;  // Stop checking once we find a hover target
                     }
                 }
-            } else {
-                hovering = false;
-                hoverID = NULL;
+                if (hovering) break;  // Stop checking sprites once we find one
             }
         }
 
-        /************************************************************ */
-
-        //sprites references in scene details
-        for (int i = 0; i < scenes[activeScene].numSprites; i++) {
-            int spriteID;
-            int frame;
-            int numInstances;
-            if (sprites[scenes[activeScene].spriteRefs[i]].active) {
-                spriteID = scenes[activeScene].spriteRefs[i];
-                numInstances = sprites[spriteID].numInstances;
-                for (int j = 0; j < numInstances; j++) {
-                    frame = sprites[spriteID].frame[j];
-                    if (scenes[activeScene].spriteRefs[j] == -1) {
-                        printf("%d:", j);
-                        error("Scene sprite indexed in scene array has no instances to print.");
-                    }
-                    printf("DEBUG: Drawing sprite '%s' (ID %d), instance %d at position (%.2f, %.2f) with size (%d x %d) using frame %d\n", sprites[spriteID].nickname, spriteID, j, sprites[spriteID].pos[j].x, sprites[spriteID].pos[j].y, sprites[spriteID].wh[j].width, sprites[spriteID].wh[j].height, frame);
-                    al_draw_scaled_bitmap(sprites[spriteID].skin[frame], 0, 0, sprites[spriteID].wh[j].width, sprites[spriteID].wh[j].height, s(sprites[spriteID].pos[j].x), s(sprites[spriteID].pos[j].y), s(sprites[spriteID].wh[j].width), s(sprites[spriteID].wh[j].height), 0);
-                }
-            } else {
-                debug("Scene sprite indexed in scene array not considered \"active\" within sprite array.");
-            }
+        // trigger visual reaction only when hovering is newly true
+        if (hovering && !prevHovering) {
+            visReact(sprites, hoverID, false);
         }
 
-        //active global sprites
-        for (int i = 0; i < 100; i++) {
-            if (sprites[i].global && sprites[i].active) {
-                int spriteID = i;
-                int numInstances = sprites[spriteID].numInstances;
-                for (int j = 0; j < numInstances; j++) {
-                    int frame = sprites[i].frame[j];
-                    if (scenes[activeScene].spriteRefs[j] == -1) {
-                        printf("%d:", j);
-                        error("Scene sprite indexed in scene array has no instances to print.");
-                    }
-                    printf("DEBUG: Drawing sprite '%s' (ID %d), instance %d at position (%.2f, %.2f) with size (%d x %d) using frame %d\n", sprites[spriteID].nickname, spriteID, j, sprites[spriteID].pos[j].x, sprites[spriteID].pos[j].y, sprites[spriteID].wh[j].width, sprites[spriteID].wh[j].height, frame);
-                    al_draw_scaled_bitmap(sprites[spriteID].skin[frame], 0, 0, sprites[spriteID].wh[j].width, sprites[spriteID].wh[j].height, s(sprites[spriteID].pos[j].x), s(sprites[spriteID].pos[j].y), s(sprites[spriteID].wh[j].width), s(sprites[spriteID].wh[j].height), 0);
-                }
-            }
+        // revert visual reaction when hovering has just ended
+        if (!hovering && prevHovering) {
+            visReact(sprites, prevHoverID, true);  // Use prevHoverID to revert the correct sprite
         }
 
-        //rendering of non-sprites, text (how 2 set up?)
+        if (mouseClicked) {
+            if (hovering == true) {
+                spriteReact(sprites, hoverID, hoverIDinst);
+            }
+            mouseClicked = false;
+        }
+        
+        // Always set redraw when we have timer events (60 FPS sync)
+        // This keeps visuals smooth without needing to redraw on state changes
+        if (ev.type == ALLEGRO_EVENT_TIMER) {
+            redraw = true;
+        }
 
-        al_flip_display();
-        //if has collective global sprites (add boolean), then print
+        // Only render when needed (timer tick or state change)
+        if (redraw) {
+            //sprites references in scene details
+            for (int i = 0; i < scenes[activeScene].numSprites; i++) {
+                int spriteID;
+                int frame;
+                int numInstances;
+                if (sprites[scenes[activeScene].spriteRefs[i]].active) {
+                    spriteID = scenes[activeScene].spriteRefs[i];
+                    numInstances = sprites[spriteID].numInstances;
+                    for (int j = 0; j < numInstances; j++) {
+                        frame = sprites[spriteID].frame[j];
+                        if (scenes[activeScene].spriteRefs[j] == -1) {
+                            error("Scene sprite indexed in scene array has no instances to print.");
+                        }
+                        al_draw_scaled_bitmap(sprites[spriteID].skin[frame], 0, 0, sprites[spriteID].wh[j].width, sprites[spriteID].wh[j].height, s(sprites[spriteID].pos[j].x), s(sprites[spriteID].pos[j].y), s(sprites[spriteID].wh[j].width), s(sprites[spriteID].wh[j].height), 0);
+                    }
+                }
+            }
 
-        mouseWasDown = mouseDown;
+            //active global sprites
+            for (int i = 0; i < 100; i++) {
+                if (sprites[i].global && sprites[i].active) {
+                    int spriteID = i;
+                    int numInstances = sprites[spriteID].numInstances;
+                    for (int j = 0; j < numInstances; j++) {
+                        int frame = sprites[i].frame[j];
+                        if (scenes[activeScene].spriteRefs[j] == -1) {
+                            error("Scene sprite indexed in scene array has no instances to print.");
+                        }
+                        al_draw_scaled_bitmap(sprites[spriteID].skin[frame], 0, 0, sprites[spriteID].wh[j].width, sprites[spriteID].wh[j].height, s(sprites[spriteID].pos[j].x), s(sprites[spriteID].pos[j].y), s(sprites[spriteID].wh[j].width), s(sprites[spriteID].wh[j].height), 0);
+                    }
+                }
+            }
+
+            //rendering of non-sprites, text (how 2 set up?)
+
+            al_flip_display();
+            redraw = false;
+        }
 
         tempCounter++;
         
@@ -235,7 +259,9 @@ int main(int argc, char *argv[]) {
     //wait for 20 seconds
     al_rest(5.0);
 
-    // Free up memory taken by display.
+    // Free up memory
+    al_destroy_timer(timer);
+    al_destroy_event_queue(event_queue);
     al_destroy_display(display);
     
     return 0;

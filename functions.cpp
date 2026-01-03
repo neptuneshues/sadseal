@@ -71,7 +71,7 @@ int saveStats(UserStatistics &stats) {
 //rewrite to configure show/hide values for sprites instead of drawing them
 void initScene(Scene scenes[], int index, Sprite sprites[], int &activeScene) {
     clear();
-    printf("DEBUG: initScene called with index=%d, scene name='%s'\n", index, scenes[index].name);
+    //printf("DEBUG: initScene called with index=%d, scene name='%s'\n", index, scenes[index].name);
     switch (scenes[index].type) {
         case 0: // playable scene
 
@@ -160,14 +160,47 @@ void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex) {
     }
 }
 
-void visReact(Sprite sprites[], int spriteIndex) {
-    switch (sprites[spriteIndex].type) {
-        //button
-        case 1: if (sprites[spriteIndex].skin[1] != NULL) {
-                    sprites[spriteIndex].frame[0] = 1;
+void visReact(Sprite sprites[], int spriteIndex, bool reverse) {
+    if (!reverse) {
+        switch (sprites[spriteIndex].type) {
+            //button
+            case 1: if (sprites[spriteIndex].skin[1] != NULL) {
+                        sprites[spriteIndex].frame[0] = 1;
+                    } else {
+                        error("No second skin for button upon hover.");
+                    }
+                    break;
+            default: error("Unknown sprite type for visual reaction upon hover.");
+                    break;
+        }
+    } else {
+        switch (sprites[spriteIndex].type) {
+            //button
+            case 1: sprites[spriteIndex].frame[0] = 0;
+                    break;
+        }
+    }
+}
+
+void spriteReact(Sprite sprites[], int spriteIndex, int spriteInstance) {
+    //generally provide format for different sprites, perhaps, or just do a giant switch statement.
+    switch (spriteIndex) {
+        case 0: calledScene = 3;
+            break;
+        case 1: calledScene = 3;
+            break;
+        case 2: calledScene = 3;
+            break;
+        case 9: if (spriteInstance == 0){
+                    calledScene = 0;
                 } else {
-                    error("No second skin for button upon hover.");
+                    for (int i = 0; i < 100; i++) {
+                        printf("I HATE FASCISTS!");
+                    }
                 }
+            break;
+        default: error("Unknown sprite index or no available reaction upon spriteReact.");
+            break;
     }
 }
 
