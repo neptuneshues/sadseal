@@ -80,11 +80,12 @@ int main(int argc, char *argv[]) {
         {"Main", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc0.png"), {8, 0, 1, 2}, 4, "The main menu of the game. First to start.", 2500, 1500},
         {"Map", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc1.png"), {8}, 1, "The map of the campus that shows all playable scenes", 2500, 1500},
         {"Busstop", 0, 2, {}, {{1146, 800}, {1698, 806}}, 0, al_load_bitmap("assets/bg/sc2.png"), {8}, 1, "A TransLink busstop. 2 seals", 2500, 1500},
-        {"stupid test scene", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc3.png"), {8, 9}, 2, "A scene for testing purposes.", 2500, 1500}
+        {"stupid test scene", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc3.png"), {8, 9}, 2, "A scene for testing purposes.", 2500, 1500},
+        {"Bus", 0, 5, {}, {{23, 859}, {499, 859}, {993, 859}, {1619, 871}, {2067, 871}}, 0, al_load_bitmap("assets/bg/sc4.png"), {8}, 1, "A bus full of seals.", 2500, 1500}
     };
 
     Sprite sprites[100] = {
-        {"credits", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_credits/f1.png"), al_load_bitmap("assets/sprites/sc0/button_credits/f2.png")}, {{120, 950}}, {{488, 105}}, false, false, {0}, false},
+        {"exit", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_exit/f1.png"), al_load_bitmap("assets/sprites/sc0/button_exit/f2.png")}, {{120, 950}}, {{488, 105}}, false, false, {0}, false},
         {"info", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_info/f1.png"), al_load_bitmap("assets/sprites/sc0/button_info/f2.png")}, {{120, 800}}, {{488, 105}}, false, false, {0}, false},
         {"map", 1, false, false, 0, 1, 1, {al_load_bitmap("assets/sprites/sc0/button_map/f1.png"), al_load_bitmap("assets/sprites/sc0/button_map/f2.png")}, {{120, 650}}, {{488, 105}}, false, false, {0}, false},
         {"wordmark", 3, true, false, 0, 1, 1, {al_load_bitmap("assets/sprites/global/wordmark.png")}, {{0, 0}}, {{695, 302}}, false, false, {0}, true},
@@ -92,8 +93,12 @@ int main(int argc, char *argv[]) {
         {"yell", 1 ,true ,false ,0 , 1, 2, {al_load_bitmap("assets/sprites/global/button_yell/f1.png"), al_load_bitmap("assets/sprites/global/button_yell/f2.png")}, {{78 ,1276}} ,{{397 ,133}} ,false ,false,{0}, false},
         {"give", 1, true, false, 0, 1, 2, {al_load_bitmap("assets/sprites/global/button_give/f1.png"), al_load_bitmap("assets/sprites/global/button_give/f2.png")}, {{534, 1276}}, {{397, 133}}, false, false, {0}, false},
         {"clicker", 3, false, false, 0, 1, 4, {al_load_bitmap("assets/sprites/global/clicker/f1.png"), al_load_bitmap("assets/sprites/global/clicker/f2.png"), al_load_bitmap("assets/sprites/global/clicker/f3.png"), al_load_bitmap("assets/sprites/global/clicker/f4.png")}, {{0, 0}}, {{165, 165}, {130, 130}, {85, 85}, {50, 50}}, true, true, {0}, true}, // clicker acts very differently. its position is always equal to that of the mouse.
-        {"bg", 3, false, false, 0, 1, 4, {al_load_bitmap("assets/bg/sc0.png"), al_load_bitmap("assets/bg/sc1.png"), al_load_bitmap("assets/bg/sc2.png"), al_load_bitmap("assets/bg/sc3.png")}, {{0, 0}}, {{2500, 1500}}, false, false, {0}, true},
-        {"multiple instance testing", 3, false, false, 3, 2, 2, {al_load_bitmap("assets/other/block/f1.png"), al_load_bitmap("assets/other/block/f2.png")}, {{100, 100}, {400, 400}}, {{400, 400}, {400, 400}}, false, false, {0, 1}, false}
+        {"bg", 3, false, false, 0, 1, 4, {al_load_bitmap("assets/bg/sc0.png"), al_load_bitmap("assets/bg/sc1.png"), al_load_bitmap("assets/bg/sc2.png"), al_load_bitmap("assets/bg/sc3.png"), al_load_bitmap("assets/bg/sc4.png")}, {{0, 0}}, {{2500, 1500}}, false, false, {0}, true},
+        {"multiple instance testing", 3, false, false, 3, 2, 2, {al_load_bitmap("assets/other/block/f1.png"), al_load_bitmap("assets/other/block/f2.png")}, {{100, 100}, {400, 400}}, {{400, 400}, {400, 400}}, false, false, {0, 1}, false},
+        {"back", 1, true, false, 0, 1, 2, {al_load_bitmap("assets/sprites/global/button_back/f1.png"), al_load_bitmap("assets/sprites/global/button_back/f2.png")}, {{78, 78}}, {{185, 185}}, false, false, {0}, false},
+        {"tools", 1, true, false, 0, 4, 8, {al_load_bitmap("assets/sprites/global/button_tools/i0/f1.png"), al_load_bitmap("assets/sprites/global/button_tools/i0/f2.png"), al_load_bitmap("assets/sprites/global/button_tools/i1/f1.png"), al_load_bitmap("assets/sprites/global/button_tools/i1/f2.png"), al_load_bitmap("assets/sprites/global/button_tools/i2/f1.png"), al_load_bitmap("assets/sprites/global/button_tools/i2/f2.png"), al_load_bitmap("assets/sprites/global/button_tools/i3/f1.png"), al_load_bitmap("assets/sprites/global/button_tools/i3/f2.png")}, {{534, 1157}, {534, 1038}, {534, 919}, {534, 800}}, {{397, 95}, {397, 95}, {397, 95}, {397, 95}}, false, false, {0, 2, 4, 6}, false},
+        {"tool note", 3, true, false, 0, 1, 4, {al_load_bitmap("assets/sprites/global/tool_note/f1.png"), al_load_bitmap("assets/sprites/global/tool_note/f2.png"), al_load_bitmap("assets/sprites/global/tool_note/f3.png"), al_load_bitmap("assets/sprites/global/tool_note/f4.png")}, {{325, 0}}, {{152, 300}, {152, 300}, {152, 300}, {152, 300}}, false, false, {0}, true},
+        {"happiness bar", 3, true, false, 0, 0, 11, {al_load_bitmap("assets/sprites/global/happiness_bar/f0.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f1.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f2.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f3.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f4.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f5.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f6.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f7.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f8.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f9.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f10.png")}, {0}, {{200, 40}}, false, false, {0}, true}
         //global variables (first boolean) do not generally use their positioning as they are usually called specially. ex, seals are called in own command and their positions are within scene array
     };
 
@@ -109,7 +114,7 @@ int main(int argc, char *argv[]) {
     gameActive = true;
 
     //initialize main menu (sc0)
-    calledScene = 2;
+    calledScene = 4;
 
     int tempCounter = 0;
 
@@ -120,16 +125,20 @@ int main(int argc, char *argv[]) {
     bool prevHovering = false;
     int hoverID = -1;
     int hoverIDinst = -1;
-    int prevHoverID = -1;  // Track previous hover target for revert
+    int prevHoverID = -1;
+    int prevHoverIDinst = -1;
     bool redraw = true;
 
     //*************************************** */
 
     while(gameActive) {
+        
         ALLEGRO_EVENT ev;
         al_wait_for_event(event_queue, &ev);
+
+        loadStats(userStats);
         
-        if (tempCounter > 500000) {
+        if (tempCounter > 9000) {
             gameActive = false;
         }
         
@@ -154,13 +163,14 @@ int main(int argc, char *argv[]) {
         sprites[7].pos[0].y = ((int)mouse.y / SCREENSIZEMODIFIER) - (sprites[7].wh[0].height / 2);
 
         prevHovering = hovering;
-        prevHoverID = hoverID;  // Save previous hover target before resetting
+        prevHoverID = hoverID;  //save previous hover target before resetting
+        prevHoverIDinst = hoverIDinst;
         hovering = false;
         hoverID = -1;
         hoverIDinst = -1;
 
-        // Always check hover state every frame (cheap operation)
-        for (int i = 0; i < 100; i++) {
+        //always check hover state every frame
+        for (int i = 0; i < MAXSPRITES; i++) {
             if (sprites[i].active && (sprites[i].sceneIndex == activeScene || sprites[i].global == true) && sprites[i].invisible == false) {
                 for (int j = 0; j < sprites[i].numInstances; j++) {
                     //add condition for click
@@ -177,17 +187,17 @@ int main(int argc, char *argv[]) {
 
         // trigger visual reaction only when hovering is newly true
         if (hovering && !prevHovering) {
-            visReact(sprites, hoverID, false);
+            visReact(sprites, hoverID, hoverIDinst, false);
         }
 
         // revert visual reaction when hovering has just ended
         if (!hovering && prevHovering) {
-            visReact(sprites, prevHoverID, true);  // Use prevHoverID to revert the correct sprite
+            visReact(sprites, prevHoverID, prevHoverIDinst, true);  // Use prevHoverID to revert the correct sprite
         }
 
         if (mouseClicked) {
             if (hovering == true) {
-                spriteReact(sprites, hoverID, hoverIDinst);
+                spriteReact(sprites, scenes, hoverID, hoverIDinst);
             }
             mouseClicked = false;
         }
@@ -198,7 +208,7 @@ int main(int argc, char *argv[]) {
             redraw = true;
         }
 
-        // Only render when needed (timer tick or state change)
+        // Only render when needed (timer tick)
         if (redraw) {
             //sprites references in scene details
             for (int i = 0; i < scenes[activeScene].numSprites; i++) {
@@ -218,9 +228,22 @@ int main(int argc, char *argv[]) {
                 }
             }
 
-            //active global sprites
-            for (int i = 0; i < 100; i++) {
-                if (sprites[i].global && sprites[i].active) {
+            //active global sprites (buttons first!)
+            for (int i = 0; i < MAXSPRITES; i++) {
+                if (sprites[i].global && sprites[i].active && sprites[i].type != 1) {
+                    int spriteID = i;
+                    int numInstances = sprites[spriteID].numInstances;
+                    for (int j = 0; j < numInstances; j++) {
+                        int frame = sprites[i].frame[j];
+                        if (scenes[activeScene].spriteRefs[j] == -1) {
+                            error("Scene sprite indexed in scene array has no instances to print.");
+                        }
+                        al_draw_scaled_bitmap(sprites[spriteID].skin[frame], 0, 0, sprites[spriteID].wh[j].width, sprites[spriteID].wh[j].height, s(sprites[spriteID].pos[j].x), s(sprites[spriteID].pos[j].y), s(sprites[spriteID].wh[j].width), s(sprites[spriteID].wh[j].height), 0);
+                    }
+                }
+            }
+            for (int i = 0; i < MAXSPRITES; i++) {
+                if (sprites[i].global && sprites[i].active && sprites[i].type == 1) {
                     int spriteID = i;
                     int numInstances = sprites[spriteID].numInstances;
                     for (int j = 0; j < numInstances; j++) {
@@ -233,13 +256,64 @@ int main(int argc, char *argv[]) {
                 }
             }
 
+            //playable scene logics
+            if (scenes[activeScene].type == 0) {
+                
+                //updates tool notifier sprite's frame
+                if (tool != -1) {
+                    sprites[12].frame[0] = tool;
+                    sprites[12].active = true;
+                } else {
+                    sprites[12].active = false;
+                }
+
+                //updates seal frame based on happiness
+                for (int i = 0; i < scenes[activeScene].numSeals; i++) {
+                    if (scenes[activeScene].seals[i].happiness >= 100) {
+                        sprites[4].frame[i] = 1; //happy costume
+                    } else {
+                        sprites[4].frame[i] = 0; //sad costume
+                    }
+                }
+
+                for (int i = 0; i < scenes[activeScene].numSeals; i++) {
+                    if (scenes[activeScene].seals[i].happiness >= 0) {
+                        sprites[13].frame[i] = scenes[activeScene].seals[i].happiness / 10;
+                    }
+                }
+                
+                //this cannot work because it resets at each scene change. must add 1 each time.
+                /*
+                int curedSeals = 0;
+                for (int i = 0; i < scenes[activeScene].numSeals; i++) {
+                    if (scenes[activeScene].seals[i].happiness >= 100) {
+                        curedSeals++;
+                    }
+                }
+
+                userStats.sealsCured = curedSeals;
+                */
+
+            }
+
+            //timed sprites
+            for (int i = 0; i < MAXSPRITES; i++) {
+                if (sprites[i].timed && sprites[i].active) {
+                    sprites[i].timer--;
+                    if (sprites[i].timer == 0) {
+                        sprites[i].active = false;
+                    }
+                }
+            }
+
             //rendering of non-sprites, text (how 2 set up?)
 
             al_flip_display();
             redraw = false;
         }
-
+        
         tempCounter++;
+        saveStats(userStats);
         
         //game loop placeholder
         //what even happens in the game loop???
@@ -257,9 +331,9 @@ int main(int argc, char *argv[]) {
     printf("game is ending! probably!");
 
     //wait for 20 seconds
-    al_rest(5.0);
+    //al_rest(5.0);
 
-    // Free up memory
+    // ending vars
     al_destroy_timer(timer);
     al_destroy_event_queue(event_queue);
     al_destroy_display(display);

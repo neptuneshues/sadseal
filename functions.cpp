@@ -39,6 +39,7 @@ void initSeals(Scene scenes[]) {
 //  - populating from seals should populate from the array, BUT should create new seals if the array is empty.
 //  - the seal positions should be derived from the scene's preset positions for seals. (ie, if scene has 3 seals, there will be 3 instances of positons in the scene struct to use for seal placement)
 
+//unused
 void clear() {
     // Clear the screen
     al_clear_to_color(al_map_rgb(0, 0, 0));
@@ -70,15 +71,15 @@ int saveStats(UserStatistics &stats) {
 
 //rewrite to configure show/hide values for sprites instead of drawing them
 void initScene(Scene scenes[], int index, Sprite sprites[], int &activeScene) {
-    clear();
-    //printf("DEBUG: initScene called with index=%d, scene name='%s'\n", index, scenes[index].name);
+    //clear();
+    undrawGlobals(sprites);
     switch (scenes[index].type) {
         case 0: // playable scene
 
             sprites[8].active = true;
             sprites[8].frame[0] = index;
             
-            initGlobalMenu(sprites);
+            initGlobalMenu(sprites, false);
             drawSeals(scenes, sprites, index);
 
             break;
@@ -112,6 +113,7 @@ void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]) {
             sprites[8].active = true;
             sprites[8].frame[0] = index;
             sprites[0].active = true;
+            sprites[10].active = true;
             //sprite[spritesformap].active = true;
             break;
         case 3:
@@ -126,16 +128,20 @@ void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]) {
     }
 }
 
-void initGlobalMenu(Sprite sprites[]) {
-    sprites[5].active = true;
-    sprites[6].active = true;
+void initGlobalMenu(Sprite sprites[], bool reverse) {
+    bool activity = !reverse;
+    sprites[5].active = activity;
+    sprites[6].active = activity;
+    sprites[10].active = activity;
+    sprites[12].active = activity;
 }
+
 
 void newSeals(/*char* sealNames[], */Scene scenes[], int sceneIndex) {
     //checking if there are already seals in the scene
     if (scenes[sceneIndex].seals[0].name[0] == '\0') {
         for (int i = 0; i < scenes[sceneIndex].numSeals; i++) {
-            scenes[sceneIndex].seals[i].happiness = 100;
+            scenes[sceneIndex].seals[i].happiness = 0;
             strcpy(scenes[sceneIndex].seals[i].name, sealNames[rando(2)]);
         }
     } else {
@@ -148,60 +154,101 @@ void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex) {
     if (scenes[sceneIndex].seals[0].name[0] == '\0') {
         newSeals(scenes, sceneIndex);
     }
+    sprites[4].active = true;
+    sprites[13].active = true;
+    sprites[4].numInstances = scenes[sceneIndex].numSeals;
+    sprites[13].numInstances = scenes[sceneIndex].numSeals;
     for (int i = 0; i < scenes[sceneIndex].numSeals; i++) {
         //setup seal sprites
-        sprites[4].active = true;
-        sprites[4].numInstances = scenes[sceneIndex].numSeals;
         sprites[4].pos[i] = scenes[sceneIndex].sealPositions[i];
+        sprites[13].pos[i].x = scenes[sceneIndex].sealPositions[i].x + ((sprites[4].wh[0].width - sprites[13].wh[0].width) / 2);
+        sprites[13].pos[i].y = scenes[sceneIndex].sealPositions[i].y - 60;
         sprites[4].wh[i] = sprites[4].wh[0]; //duplicating reg. size
+        sprites[13].wh[i] = sprites[13].wh[0]; //duplicating reg. size
         sprites[4].frame[i] = 0; //default costume
+        sprites[13].frame[i] = 0; //default costume
         // ADD MORE LOGIC ------------------------------------------------
         //al_draw_scaled_bitmap(sprites[4].skin[0], 0, 0, sprites[4].wh[0].width, sprites[4].wh[0].height, s(scenes[sceneIndex].sealPositions[i].x), s(scenes[sceneIndex].sealPositions[i].y), s(sprites[4].wh[0].width), s(sprites[4].wh[0].height), 0);
     }
 }
 
-void visReact(Sprite sprites[], int spriteIndex, bool reverse) {
+//rewrite this so it just changes to next frame
+void visReact(Sprite sprites[], int spriteIndex, int spriteInst, bool reverse) {
     if (!reverse) {
         switch (sprites[spriteIndex].type) {
             //button
-            case 1: if (sprites[spriteIndex].skin[1] != NULL) {
-                        sprites[spriteIndex].frame[0] = 1;
-                    } else {
-                        error("No second skin for button upon hover.");
-                    }
-                    break;
+            case 1: sprites[spriteIndex].frame[spriteInst] = (spriteInst * (sprites[spriteIndex].numCostumes / sprites[spriteIndex].numInstances)) + 1;
+                                break;
             default: error("Unknown sprite type for visual reaction upon hover.");
                     break;
         }
     } else {
         switch (sprites[spriteIndex].type) {
-            //button
-            case 1: sprites[spriteIndex].frame[0] = 0;
+            case 1: sprites[spriteIndex].frame[spriteInst] = (spriteInst * (sprites[spriteIndex].numCostumes / sprites[spriteIndex].numInstances));
                     break;
         }
     }
 }
 
-void spriteReact(Sprite sprites[], int spriteIndex, int spriteInstance) {
-    //generally provide format for different sprites, perhaps, or just do a giant switch statement.
+void spriteReact(Sprite sprites[], Scene scenes[], int spriteIndex, int spriteInstance) {
     switch (spriteIndex) {
-        case 0: calledScene = 3;
-            break;
-        case 1: calledScene = 3;
-            break;
-        case 2: calledScene = 3;
-            break;
+        case 0: //exit
+                calledScene = 3;
+                gameActive = false;
+                break;
+        case 1: //info
+                calledScene = 3;
+                break;
+        case 2: //map
+                calledScene = 1;
+                break;
+        case 4: if (tool != -1 && scenes[activeScene].seals[spriteInstance].happiness < 100) {
+                    scenes[activeScene].seals[spriteInstance].happiness += toolEffect[tool];
+                    if (scenes[activeScene].seals[spriteInstance].happiness >= 100) {
+                        userStats.sealsCured++;
+                    }
+                }
+                break;
+        
+        case 6: if (sprites[11].active) {
+                    sprites[11].active = false;
+                } else {
+                    sprites[11].active = true;
+                }
+                break;
         case 9: if (spriteInstance == 0){
                     calledScene = 0;
                 } else {
                     for (int i = 0; i < 100; i++) {
-                        printf("I HATE FASCISTS!");
+                        printf("I HATE FASCISTS!\n");
                     }
                 }
-            break;
+                break;
+        case 10: if (scenes[activeScene].type == 0) {
+                calledScene = 1;
+                } else {
+                    calledScene = 0;
+                }
+                break;
+        case 11: tool = spriteInstance;
+                if (spriteInstance == 3) {
+                    tool = -1;
+                }
+                break;
         default: error("Unknown sprite index or no available reaction upon spriteReact.");
-            break;
+                break;
     }
+}
+
+//sets all active global sprites to inactive.
+void undrawGlobals(Sprite sprites[]) {
+    initGlobalMenu(sprites, true);
+    for (int i = 0; i < MAXSPRITES; i++) {
+        if (sprites[i].global) {
+            sprites[i].active = false;
+        }
+    }
+    sprites[4].active = false;
 }
 
 //void (load) gameUI()

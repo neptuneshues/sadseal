@@ -44,7 +44,7 @@ struct Scene {
 struct Sprite {
     //an index for all sprites with coordination to a certain scene
     char nickname[50];
-    int type; // 1 = button, 2 = animal, 3 = other, kind of redundant but whatever
+    int type; // 1 = button, 2 = animal, 3 = other, serves as sole heirarchal instructions for global sprites
     bool global; // if global, it is not associated with a specific scene
     bool seal; 
     int sceneIndex; //what scene is it tied to? 0 if global/multiple
@@ -57,6 +57,9 @@ struct Sprite {
     bool active; // is it active ? if it is, its sceneIndex is equal to activeScene, and it is referenced in its corresponding Scene array row, then it will be printed
     int frame[20]; // which costume is currently being used
     bool invisible; //if true, the clicking function ignores this sprites presence (ie, mouse cursor sprite, bg, static elements)
+    bool timed;
+    int timer;
+
 };
 
 struct UserStatistics {
@@ -77,6 +80,10 @@ extern Sprite sprites[100];
 //seal names
 extern char sealNames[2][50];
 
+//game functionality
+extern int tool; //which tool the user is using on the seals, 0 = yell, 1 = um yeah
+extern int toolEffect[20];
+
 //game information
 extern char gameTitle[50];
 extern char bio[200];
@@ -89,7 +96,9 @@ extern char gameVersionName[20];
 #define DISPLAY_W 2500
 #define DISPLAY_H 1500
 
-#define SCREENSIZEMODIFIER 1
+#define SCREENSIZEMODIFIER 0.5
+
+#define MAXSPRITES 100
 
 //The user's stats
 /*
@@ -113,8 +122,9 @@ int rando(int index);
 void error(const char msg[]);
 void newSeals(/*char* sealNames[], */Scene scenes[], int sceneIndex);
 float s(int x);
-void initGlobalMenu(Sprite sprites[]);
+void initGlobalMenu(Sprite sprites[], bool reverse);
 void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex);
 void debug(const char msg[]);
-void visReact(Sprite sprites[], int spriteIndex, bool reverse);
-void spriteReact(Sprite sprites[], int spriteIndex, int spriteInstance);
+void visReact(Sprite sprites[], int spriteIndex, int spriteInst,bool reverse);
+void spriteReact(Sprite sprites[], Scene scenes[], int spriteIndex, int spriteInstance);
+void undrawGlobals(Sprite sprites[]);
