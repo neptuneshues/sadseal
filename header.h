@@ -26,45 +26,49 @@ struct WidthHeight {
 
 //scene struct; contains all information about a scene, and the array of seals that populates it (if applicable)
 struct Scene {
-    char name[50];
-    int type;
-    //"type" refers to if its a playable scene, a cutscene, or a menu. 0 = playable, 1 = menu, 2 = cutscene
-    int numSeals;
-    Seal seals[20];
-    Position sealPositions[20]; // positions of the seals in the scene
-    int rating;
-    ALLEGRO_BITMAP *bg;
-    int spriteRefs[50];
-    int numSprites;
-    char sceneBio[200];
-    int width;
-    int height;
+    char name[50]; // name of scene
+    int type; //"type" refers to if its a playable scene, a cutscene, or a menu. 0 = playable, 1 = menu
+    int numSeals; //number of seals the scene harbors
+    Seal seals[20]; //the data for present seals in the scene. these are populated upon initialization. includes names, happiness
+    Position sealPositions[20]; // positions of the seals in the scene. these values get applied to clones of the seal sprite.
+    //background is referenced as a sprite. its costume is set to the scene id.x
+    int spriteRefs[50]; // what sprites it references. its order determines heirarchy.
+    int numSprites; // number of sprites referenced.
+    char sceneBio[200]; // biography of the scene (for browsers of the backend only)
 };
 
 struct Sprite {
     //an index for all sprites with coordination to a certain scene
     char nickname[50];
-    int type; // 1 = button, 2 = animal, 3 = other, serves as sole heirarchal instructions for global sprites
+    int type; // 1 = button, 2 = animal, 3 = other, serves for more convenient actions upon click
     bool global; // if global, it is not associated with a specific scene
-    bool seal; 
+    int heirarchy; // for use of globals only: their heirarchy between eachother. (non-globals use their order in scene data) if non-global, 0
+    bool seal; // only one sprite is a seal
     int sceneIndex; //what scene is it tied to? 0 if global/multiple
-    int numInstances; // how many appear on screen? used for seal clones - this gets populated by initScene, its data being unique to Scene struct
-    int numCostumes;
+    int numInstances; // number of clones. either finite or, in case of seals, decided by initScene.
+    int numCostumes; // how many skins does it have? (next value)
     ALLEGRO_BITMAP *skin[20]; // array to allow for multiple costumes (ie sad vs happy seal, or animated sprite)
-    Position pos[20]; // array, populated by initScene (different positions for instances)
-    WidthHeight wh[20]; // array for differently sized costumes
-    bool animated; // do costumes switch regularly for animation? (mostly redundant)
-    bool active; // is it active ? if it is, its sceneIndex is equal to activeScene, and it is referenced in its corresponding Scene array row, then it will be printed
-    int frame[20]; // which costume is currently being used
-    bool invisible; //if true, the clicking function ignores this sprites presence (ie, mouse cursor sprite, bg, static elements)
-    bool timed;
-    int timer;
+    Position pos[20]; // array of positions, different positions for different instances (clones)
+    WidthHeight wh[20]; // array for differently sized costumes. rarely different.
+    bool animated; // do costumes switch regularly for animation?
+    bool active; // is it active ? active sprites are printed (unless they are not referenced in scene data and are not global sprites)
+    int frame[20]; // which costume is currently in use
+    bool invisible; //if true, the clicking/hovering functions ignore this sprite's presence (ie, mouse cursor sprites, bg, static elements)
+    bool timed; // if it dissapears after a certain amount of time
+    int timer; // how many frames its lifespan is. value decreases as it counts down.
 
 };
 
 struct UserStatistics {
     int happiness;
     int sealsCured;
+};
+
+struct TextQueue {
+    bool global;
+    int sceneIndex;
+    int numInstances;
+    char output[20][100];
 };
 
 //************ GLOBALS ******************************
@@ -77,11 +81,13 @@ extern Position ms;
 extern Scene scenes[20];
 extern Sprite sprites[100];
 
+extern int globalsPresent[20];
+
 //seal names
 extern char sealNames[2][50];
 
 //game functionality
-extern int tool; //which tool the user is using on the seals, 0 = yell, 1 = um yeah
+extern int tool; //which tool the user is using on the seals, 0 = [ADD VALUES]
 extern int toolEffect[20];
 
 //game information
@@ -96,21 +102,9 @@ extern char gameVersionName[20];
 #define DISPLAY_W 2500
 #define DISPLAY_H 1500
 
-#define SCREENSIZEMODIFIER 0.5
+#define SCREENSIZEMODIFIER 0.7
 
 #define MAXSPRITES 100
-
-//The user's stats
-/*
-//now declared in main.cpp for time being
-Scene scenes[20] = {
-    {"Main", 1, 0, {}, {{1, 2}, {9, 12}, {19, 220}}, 0, al_load_bitmap("assets/bg/sc0.png"), "The main menu of the game. First to start."},
-    {"Map", 1, 0, {}, {}, 0, al_load_bitmap("assets/bg/sc1.png"), "The map of the campus that shows all playable scenes"},
-    {"Busstop", 0, 2, {}, {}, 0, al_load_bitmap("assets/bg/sc2.png"), "A TransLink busstop. 2 seals"},
-
-    // Add more scenes as needed
-};
-*/
 
 //prototypes
 void clear();

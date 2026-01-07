@@ -18,6 +18,8 @@
     UserStatistics userStats = {100, 0};
     Position ms = {0, 0};
 
+    int globalsPresent[20] = {0};
+
     int tool = -1;
     int toolEffect[20] = {20, 5, 10, 0};
 

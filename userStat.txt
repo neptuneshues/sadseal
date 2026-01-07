@@ -1,2 +1,2 @@
 Happiness: 100
-SealsCured: 29
+SealsCured: 56

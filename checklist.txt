@@ -16,3 +16,17 @@ nvm im using this
 - actual draw frames function draws the frame.
 - hitbox functions allow for button clicks
 - all done in while() loop
+
+CHECKLIST 5 JAN 2025 --- DUE 6 JAN 2025
+
+- FIX GLOBAL HEIRARCHY (HEIRARCHY PROPERTY WITHIN SPRITES - JUST FOR USE OF GLOBALS) -- FOR USE IN RENDERING AND HOVER.
+    - index all globals with reference numbers in an array BEFORE while loop. this is done in heirarchal order. THEN use that array for a for loop.
+- ADD MAP PAGE
+- FINISH MAIN MENU
+- ADD TEXT ABILITIES
+    - use a queue? 
+    - use a queue of numbers for a switch statement, each value is `return printf("blah blah %d blah blah", var);` or something. dk if that will work.
+    - put the result of that switch statement in the string value for text writing.
+    - OR just use array with a printf embedded within.
+- MAKE MORE MAP LOCATIONS (could be added after the 6th)
+- right click for no tool
