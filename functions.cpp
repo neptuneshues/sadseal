@@ -53,6 +53,7 @@ int loadStats(UserStatistics &stats) {
         return -1; // Error opening file
     }
     fscanf(fptr, "Happiness: %d\nSealsCured: %d", &stats.happiness, &stats.sealsCured);
+    snprintf(userStats.sealsCuredSTRING, sizeof(userStats.sealsCuredSTRING), "%d", stats.sealsCured);
     fclose(fptr);
     return 0;
 }
@@ -70,21 +71,21 @@ int saveStats(UserStatistics &stats) {
 }
 
 //rewrite to configure show/hide values for sprites instead of drawing them
-void initScene(Scene scenes[], int index, Sprite sprites[], int &activeScene) {
+void initScene(Scene scenes[], int index, Sprite sprites[], TextQueue textQ[],int &activeScene) {
     //clear();
-    undrawGlobals(sprites);
+    undrawGlobals(sprites, textQ);
     switch (scenes[index].type) {
         case 0: // playable scene
 
             sprites[8].active = true;
             sprites[8].frame[0] = index;
             
-            initGlobalMenu(sprites, false);
+            initGlobalMenu(sprites, textQ, false);
             drawSeals(scenes, sprites, index);
 
             break;
         case 1:
-            specialSceneSetup(scenes, index, sprites);
+            specialSceneSetup(scenes, index, sprites, textQ);
             break;
         case 2:
             // load whatever
@@ -97,7 +98,7 @@ void initScene(Scene scenes[], int index, Sprite sprites[], int &activeScene) {
     al_flip_display(); 
 }
 
-void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]) {
+void specialSceneSetup(Scene scenes[], int index, Sprite sprites[], TextQueue textQ[]) {
     printf("DEBUG: specialSceneSetup called for index=%d, name='%s'\n", index, scenes[index].name);
     switch (index) {
         case 0:
@@ -106,6 +107,8 @@ void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]) {
             sprites[2].active = true;
             sprites[1].active = true;
             sprites[0].active = true;
+            sprites[14].active = true;
+            textQ[0].active = true;
             break;
         case 1:
             // setup the map
@@ -128,14 +131,15 @@ void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]) {
     }
 }
 
-void initGlobalMenu(Sprite sprites[], bool reverse) {
+void initGlobalMenu(Sprite sprites[], TextQueue textQ[], bool reverse) {
     bool activity = !reverse;
     sprites[5].active = activity;
     sprites[6].active = activity;
     sprites[10].active = activity;
     sprites[12].active = activity;
+    sprites[14].active = activity;
+    textQ[0].active = activity;
 }
-
 
 void newSeals(/*char* sealNames[], */Scene scenes[], int sceneIndex) {
     //checking if there are already seals in the scene
@@ -209,7 +213,10 @@ void spriteReact(Sprite sprites[], Scene scenes[], int spriteIndex, int spriteIn
                     }
                 }
                 break;
-        
+        case 5: for (int i = 0; i < scenes[activeScene].numSeals; i++) {
+                    scenes[activeScene].seals[i].happiness -= 40;
+                }
+                break;
         case 6: if (sprites[11].active) {
                     sprites[11].active = false;
                 } else {
@@ -241,8 +248,8 @@ void spriteReact(Sprite sprites[], Scene scenes[], int spriteIndex, int spriteIn
 }
 
 //sets all active global sprites to inactive.
-void undrawGlobals(Sprite sprites[]) {
-    initGlobalMenu(sprites, true);
+void undrawGlobals(Sprite sprites[], TextQueue textQ[]) {
+    initGlobalMenu(sprites, textQ, true);
     for (int i = 0; i < MAXSPRITES; i++) {
         if (sprites[i].global) {
             sprites[i].active = false;

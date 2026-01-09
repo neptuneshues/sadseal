@@ -50,14 +50,14 @@ int main(int argc, char *argv[]) {
     al_init_font_addon(); // initialize the font addon
     al_init_ttf_addon();// initialize the ttf (True Type Font) addon
 
-    ALLEGRO_FONT *inter = al_load_ttf_font("assets/font/inter/inter.ttf", 36, 0);
-    if (!inter){
+    ALLEGRO_FONT *inter1 = al_load_ttf_font("assets/font/inter/inter.ttf", 80, 0);
+    if (!inter1){
         error("Could not load 'inter.ttf'.");
         return -1;
     }
 
-    ALLEGRO_FONT *podkova = al_load_ttf_font("assets/font/podkova/podkova.ttf", 36, 0);
-    if (!podkova){
+    ALLEGRO_FONT *podkova1 = al_load_ttf_font("assets/font/podkova/podkova.ttf", 80, 0);
+    if (!podkova1){
         error("Could not load 'podkova.ttf'.");
         return -1;
     }
@@ -98,12 +98,21 @@ int main(int argc, char *argv[]) {
         {"back", 1, true, 3, false, 0, 1, 2, {al_load_bitmap("assets/sprites/global/button_back/f1.png"), al_load_bitmap("assets/sprites/global/button_back/f2.png")}, {{78, 78}}, {{185, 185}}, false, false, {0}, false},
         {"tools", 1, true, 3, false, 0, 4, 8, {al_load_bitmap("assets/sprites/global/button_tools/i0/f1.png"), al_load_bitmap("assets/sprites/global/button_tools/i0/f2.png"), al_load_bitmap("assets/sprites/global/button_tools/i1/f1.png"), al_load_bitmap("assets/sprites/global/button_tools/i1/f2.png"), al_load_bitmap("assets/sprites/global/button_tools/i2/f1.png"), al_load_bitmap("assets/sprites/global/button_tools/i2/f2.png"), al_load_bitmap("assets/sprites/global/button_tools/i3/f1.png"), al_load_bitmap("assets/sprites/global/button_tools/i3/f2.png")}, {{534, 1157}, {534, 1038}, {534, 919}, {534, 800}}, {{397, 95}, {397, 95}, {397, 95}, {397, 95}}, false, false, {0, 2, 4, 6}, false},
         {"tool note", 3, true, 3, false, 0, 1, 4, {al_load_bitmap("assets/sprites/global/tool_note/f1.png"), al_load_bitmap("assets/sprites/global/tool_note/f2.png"), al_load_bitmap("assets/sprites/global/tool_note/f3.png"), al_load_bitmap("assets/sprites/global/tool_note/f4.png")}, {{325, 0}}, {{152, 300}, {152, 300}, {152, 300}, {152, 300}}, false, false, {0}, true},
-        {"happiness bar", 3, true, 2, false, 0, 0, 11, {al_load_bitmap("assets/sprites/global/happiness_bar/f0.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f1.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f2.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f3.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f4.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f5.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f6.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f7.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f8.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f9.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f10.png")}, {0}, {{200, 40}}, false, false, {0}, true}
+        {"happiness bar", 3, true, 2, false, 0, 0, 11, {al_load_bitmap("assets/sprites/global/happiness_bar/f0.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f1.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f2.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f3.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f4.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f5.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f6.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f7.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f8.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f9.png"), al_load_bitmap("assets/sprites/global/happiness_bar/f10.png")}, {0}, {{200, 40}}, false, false, {0}, true},
+        {"seals cured text", 3, true, 3, false, 0, 1, 1, {al_load_bitmap("assets/sprites/global/seals_cured.png")}, {{1738, 1276}}, {{690, 133}}, false, false, {0}, true}
         //global variables (first boolean) do not generally use their positioning as they are usually called specially. ex, seals are called in own command and their positions are within scene array
     };
 
+    /* replace with sprites for repeated text, then just use this queue except put in variables. ie: "Seals cured" is a sprite, the number is a text piece.
     TextQueue textQ[100] {
         {true, 0, 0, printf("seals cured: %d", userStats.sealsCured)}
+    };
+    */
+
+    loadStats(userStats);
+
+    TextQueue textQ[100] {
+        {true, 0, false, 1, 0, 150, {{2262, 1296}}, {255, 255, 255}, userStats.sealsCuredSTRING}
     };
 
     // add "invisible" boolean for cursor
@@ -163,7 +172,7 @@ int main(int argc, char *argv[]) {
         
         //looking for scene change
         if (calledScene != activeScene) {
-            initScene(scenes, calledScene, sprites, activeScene);
+            initScene(scenes, calledScene, sprites, textQ, activeScene);
             redraw = true;
         }
 
@@ -275,6 +284,19 @@ int main(int argc, char *argv[]) {
                         }
                         al_draw_scaled_bitmap(sprites[spriteID].skin[frame], 0, 0, sprites[spriteID].wh[j].width, sprites[spriteID].wh[j].height, s(sprites[spriteID].pos[j].x), s(sprites[spriteID].pos[j].y), s(sprites[spriteID].wh[j].width), s(sprites[spriteID].wh[j].height), 0);
                     }
+                }
+            }
+
+            //text rendering (always top, heirarchy wise)
+            for (int i = 0; i < 100; i++) {
+                if (textQ[i].active) {
+                    ALLEGRO_FONT *fontToUse;
+                    if (textQ[i].font == 0) {
+                        fontToUse = podkova1;
+                    } else {
+                        fontToUse = inter1;
+                    }
+                    al_draw_text(fontToUse, al_map_rgb(textQ[i].colour.r, textQ[i].colour.g, textQ[i].colour.b), s(textQ[i].pos[0].x), s(textQ[i].pos[0].y), 0, textQ[i].output);
                 }
             }
 

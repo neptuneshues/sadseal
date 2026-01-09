@@ -53,7 +53,7 @@ struct Sprite {
     bool animated; // do costumes switch regularly for animation?
     bool active; // is it active ? active sprites are printed (unless they are not referenced in scene data and are not global sprites)
     int frame[20]; // which costume is currently in use
-    bool invisible; //if true, the clicking/hovering functions ignore this sprite's presence (ie, mouse cursor sprites, bg, static elements)
+    bool invisible; //if true, the clicking functions ignore this sprite's presence (ie, mouse cursor sprites, bg, static elements)
     bool timed; // if it dissapears after a certain amount of time
     int timer; // how many frames its lifespan is. value decreases as it counts down.
 
@@ -62,13 +62,25 @@ struct Sprite {
 struct UserStatistics {
     int happiness;
     int sealsCured;
+    char sealsCuredSTRING[10]; //for rendering the number as text
+};
+
+struct Rgb {
+    int r;
+    int g;
+    int b;
 };
 
 struct TextQueue {
     bool global;
     int sceneIndex;
+    bool active;
     int numInstances;
-    char output[20][100];
+    int font; // 0 = podkova, 1 = inter
+    int fontSize;
+    Position pos[10];
+    Rgb colour;
+    char *output;
 };
 
 //************ GLOBALS ******************************
@@ -80,6 +92,7 @@ extern Position ms;
 
 extern Scene scenes[20];
 extern Sprite sprites[100];
+extern TextQueue textQ[100];
 
 extern int globalsPresent[20];
 
@@ -102,23 +115,23 @@ extern char gameVersionName[20];
 #define DISPLAY_W 2500
 #define DISPLAY_H 1500
 
-#define SCREENSIZEMODIFIER 0.7
+#define SCREENSIZEMODIFIER 1
 
 #define MAXSPRITES 100
 
 //prototypes
 void clear();
-void initScene(Scene scenes[], int index, Sprite sprites[], int &activeScene);
-void specialSceneSetup(Scene scenes[], int index, Sprite sprites[]);
+void initScene(Scene scenes[], int index, Sprite sprites[], TextQueue textQ[], int &activeScene);
+void specialSceneSetup(Scene scenes[], int index, Sprite sprites[], TextQueue textQ[]);
 int loadStats(struct UserStatistics &stats);
 int saveStats(struct UserStatistics &stats);
 int rando(int index);
 void error(const char msg[]);
 void newSeals(/*char* sealNames[], */Scene scenes[], int sceneIndex);
 float s(int x);
-void initGlobalMenu(Sprite sprites[], bool reverse);
+void initGlobalMenu(Sprite sprites[], TextQueue textQ[], bool reverse);
 void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex);
 void debug(const char msg[]);
 void visReact(Sprite sprites[], int spriteIndex, int spriteInst,bool reverse);
 void spriteReact(Sprite sprites[], Scene scenes[], int spriteIndex, int spriteInstance);
-void undrawGlobals(Sprite sprites[]);
+void undrawGlobals(Sprite sprites[], TextQueue textQ[]);
