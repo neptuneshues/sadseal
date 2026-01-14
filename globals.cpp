@@ -1,3 +1,4 @@
+//Hue Hetherington / Sad Seal / globals.cpp : definitions of global variables. declarations in header.h
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
