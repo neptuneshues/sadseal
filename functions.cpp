@@ -1,50 +1,15 @@
+// Hue Hetherington / Sad Seal / functions.cpp : all functions of the project. prototypes in header.h
+
 #include <stdio.h>
 #include <allegro5/allegro.h>
 #include <allegro5/allegro_image.h>
 #include <allegro5/allegro_font.h>
 #include <allegro5/allegro_ttf.h>
 #include "header.h"
-//All functions of project
 
 //*********** FUNCTIONS ******************************
 
-/*
-//clear seals
-void clearSeals(Seal seals[], int numSeals) {
-    for (int i = 0; i < numSeals; i++) {
-        seals[i] = {"", 0, 0, 0};
-    }
-}
-
-
-//declare seals
-void initSeals(Scene scenes[]) {
-    clearSeals
-    //Seal seals[scenes[i].numSeals];
-    for (int i = 0; i < scenes[i].numSeals; i++) {
-        seals[i] = {"SealName", 0, 100, 100}; // Initialize seals with default values
-    }
-    // Add more seals as needed
-}
-
-//how to deal with seals? maybe declare the struct array of seals, then just use them over and over?
-//create NEW seals array for each scene! dont clear it. that way the healths will stay the same!
-//that wont exactly work. put seals array within scenes struct.
-*/
-
-//SCENE/SEAL SETUP:
-//- initialize a scene which has list of seals within its struct
-//- use switch statement for different types of scenes
-//- for playable scenes, populate with seals from that scene's seal array
-//  - populating from seals should populate from the array, BUT should create new seals if the array is empty.
-//  - the seal positions should be derived from the scene's preset positions for seals. (ie, if scene has 3 seals, there will be 3 instances of positons in the scene struct to use for seal placement)
-
-//unused
-void clear() {
-    // Clear the screen
-    al_clear_to_color(al_map_rgb(0, 0, 0));
-}
-
+// Loads user's statistics from the savefile userStat.txt to stats
 int loadStats(UserStatistics &stats) {
     FILE *fptr;
     fptr = fopen("userStat.txt", "r");
@@ -58,6 +23,7 @@ int loadStats(UserStatistics &stats) {
     return 0;
 }
 
+// Save user's statistics from stats to the savefile userStat.txt
 int saveStats(UserStatistics &stats) {
     FILE *fptr;
     fptr = fopen("userStat.txt", "w");
@@ -70,10 +36,10 @@ int saveStats(UserStatistics &stats) {
     return 0;
 }
 
-//rewrite to configure show/hide values for sprites instead of drawing them
+//Initializes a scene based on calledScene. initScene sets up the sprites as "active" based on what scene it is. For playable scenes, it is standardized. For non-playables, specialSceneSetup() is called.
 void initScene(Scene scenes[], int index, Sprite sprites[], TextQueue textQ[],int &activeScene) {
     //clear();
-    undrawGlobals(sprites, textQ);
+    undrawGlobals(sprites, textQ); // undraws all global sprites. (sets them as not active)
     switch (scenes[index].type) {
         case 0: // playable scene
 
@@ -87,9 +53,6 @@ void initScene(Scene scenes[], int index, Sprite sprites[], TextQueue textQ[],in
         case 1:
             specialSceneSetup(scenes, index, sprites, textQ);
             break;
-        case 2:
-            // load whatever
-            break;
         default:
             error("Unknown scene type.");
             break;
@@ -98,8 +61,8 @@ void initScene(Scene scenes[], int index, Sprite sprites[], TextQueue textQ[],in
     al_flip_display(); 
 }
 
+// Sets up activity of different sprites for custom scenes (like main menu, map, etc)
 void specialSceneSetup(Scene scenes[], int index, Sprite sprites[], TextQueue textQ[]) {
-    printf("DEBUG: specialSceneSetup called for index=%d, name='%s'\n", index, scenes[index].name);
     switch (index) {
         case 0:
             sprites[8].active = true;
@@ -107,30 +70,41 @@ void specialSceneSetup(Scene scenes[], int index, Sprite sprites[], TextQueue te
             sprites[2].active = true;
             sprites[1].active = true;
             sprites[0].active = true;
+            sprites[18].active = true;
             sprites[14].active = true;
             textQ[0].active = true;
             break;
         case 1:
             // setup the map
-            printf("DEBUG: setting bg sprite frame to %d for map\n", index);
             sprites[8].active = true;
             sprites[8].frame[0] = index;
             sprites[0].active = true;
             sprites[10].active = true;
+            sprites[15].active = true;
+            sprites[16].active = true;
+            sprites[17].active = true;
             //sprite[spritesformap].active = true;
             break;
         case 3:
-            printf("DEBUG: setting bg sprite frame to %d for map\n", index);
             sprites[8].active = true;
             sprites[8].frame[0] = index;
             sprites[9].active = true;
             break;
+        case 6: sprites[10].active = true;
+                sprites[8].active = true;
+                sprites[8].frame[0] = index;
+                break;
+        case 7: sprites[10].active = true;
+                sprites[8].active = true;
+                sprites[8].frame[0] = index;
+                break;
         default:
             error("Unknown special scene index.");
             break;
     }
 }
 
+//sets the global menu (a certain group of globals for the regular tool buttons, etc) as active or not active (depends on "reverse")
 void initGlobalMenu(Sprite sprites[], TextQueue textQ[], bool reverse) {
     bool activity = !reverse;
     sprites[5].active = activity;
@@ -141,6 +115,7 @@ void initGlobalMenu(Sprite sprites[], TextQueue textQ[], bool reverse) {
     textQ[0].active = activity;
 }
 
+//creates NEW seals for a scene if none already exist. this populates the seals[] array of the specific scene with newly created seal info.
 void newSeals(/*char* sealNames[], */Scene scenes[], int sceneIndex) {
     //checking if there are already seals in the scene
     if (scenes[sceneIndex].seals[0].name[0] == '\0') {
@@ -153,7 +128,7 @@ void newSeals(/*char* sealNames[], */Scene scenes[], int sceneIndex) {
     }
 }
 
-//this functions only sets up seals. it does not actually use any al_draw functions.
+//sets up seals for a scene, such as how many there are, their positions, costumes, etc. Also calls on "newSeals" if there are no seals for the scene.
 void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex) {
     if (scenes[sceneIndex].seals[0].name[0] == '\0') {
         newSeals(scenes, sceneIndex);
@@ -176,32 +151,34 @@ void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex) {
     }
 }
 
-//rewrite this so it just changes to next frame
+//makes a sprite (spriteIndex) visually react, or stop visually reacting based on "reverse". called upon hovering. so far, only buttons visually react (turn darker colour)
 void visReact(Sprite sprites[], int spriteIndex, int spriteInst, bool reverse) {
     if (!reverse) {
         switch (sprites[spriteIndex].type) {
             //button
             case 1: sprites[spriteIndex].frame[spriteInst] = (spriteInst * (sprites[spriteIndex].numCostumes / sprites[spriteIndex].numInstances)) + 1;
                                 break;
-            default: error("Unknown sprite type for visual reaction upon hover.");
+            default: //must not have a reaction
                     break;
         }
     } else {
         switch (sprites[spriteIndex].type) {
             case 1: sprites[spriteIndex].frame[spriteInst] = (spriteInst * (sprites[spriteIndex].numCostumes / sprites[spriteIndex].numInstances));
                     break;
+            default: //must not have a reaction
+                    break;
         }
     }
 }
 
+//makes a sprite (spriteIndex) complete its relevant function upon being clicked. also allows for different instance reaction.
 void spriteReact(Sprite sprites[], Scene scenes[], int spriteIndex, int spriteInstance) {
     switch (spriteIndex) {
         case 0: //exit
-                calledScene = 3;
                 gameActive = false;
                 break;
         case 1: //info
-                calledScene = 3;
+                calledScene = 6;
                 break;
         case 2: //map
                 calledScene = 1;
@@ -210,6 +187,7 @@ void spriteReact(Sprite sprites[], Scene scenes[], int spriteIndex, int spriteIn
                     scenes[activeScene].seals[spriteInstance].happiness += toolEffect[tool];
                     if (scenes[activeScene].seals[spriteInstance].happiness >= 100) {
                         userStats.sealsCured++;
+                        saveStats(userStats);
                     }
                 }
                 break;
@@ -226,8 +204,8 @@ void spriteReact(Sprite sprites[], Scene scenes[], int spriteIndex, int spriteIn
         case 9: if (spriteInstance == 0){
                     calledScene = 0;
                 } else {
-                    for (int i = 0; i < 100; i++) {
-                        printf("I HATE FASCISTS!\n");
+                    for (int i = 0; i < 1; i++) {
+                        printf("wow! you clicked me! this is a completely useless sprite!\n");
                     }
                 }
                 break;
@@ -240,56 +218,80 @@ void spriteReact(Sprite sprites[], Scene scenes[], int spriteIndex, int spriteIn
         case 11: tool = spriteInstance;
                 if (spriteInstance == 3) {
                     tool = -1;
+                    sprites[11].active = false;
                 }
+                break;
+        case 15: calledScene = 2;
+                break;
+        case 16: calledScene = 4;
+                break;
+        case 17: calledScene = 5;
+                break;
+        case 18: calledScene = 7;
                 break;
         default: error("Unknown sprite index or no available reaction upon spriteReact.");
                 break;
     }
 }
 
-//sets all active global sprites to inactive.
+//sets all global sprites and text pieces marked as active to inactive. 
 void undrawGlobals(Sprite sprites[], TextQueue textQ[]) {
-    initGlobalMenu(sprites, textQ, true);
+    //initGlobalMenu(sprites, textQ, true);
     for (int i = 0; i < MAXSPRITES; i++) {
         if (sprites[i].global) {
             sprites[i].active = false;
         }
     }
+    for (int i = 0; i < MAXSPRITES; i++) {
+        if (textQ[i].global) {
+            textQ[i].active = false;
+        }
+    }
     sprites[4].active = false;
 }
 
-//void (load) gameUI()
-// for reg playable scenes
+// sorts all active global sprites by their hierarchy into an array (sortedGlobals) filled of their reference IDs. lowest hierarchy level to highest.
+void sortGlobalsByHierarchy(Sprite sprites[], int sortedGlobals[], int &numGlobals) {
+    int tempGlobals[MAXSPRITES];
+    numGlobals = 0;
+    
+    //finds all unsorted active globals
+    for (int i = 0; i < MAXSPRITES; i++) {
+        if (sprites[i].global && sprites[i].active) {
+            tempGlobals[numGlobals] = i;
+            numGlobals++;
+        }
+    }
+    
+    // Sort by hierarchy level
+    for (int i = 0; i < numGlobals - 1; i++) {
+        for (int j = 0; j < numGlobals - i - 1; j++) {
+            if (sprites[tempGlobals[j]].heirarchy > sprites[tempGlobals[j + 1]].heirarchy) {
+                // Swap
+                int temp = tempGlobals[j];
+                tempGlobals[j] = tempGlobals[j + 1];
+                tempGlobals[j + 1] = temp;
+            }
+        }
+    }
+    
+    // Copy sorted results to sortedGlobals array
+    for (int i = 0; i < numGlobals; i++) {
+        sortedGlobals[i] = tempGlobals[i];
+    }
+}
 
+//returns a random number in between 0 and the specified index.
 int rando(int index) {
     return rand() % index;
 }
 
+//prints a static (one written string) error message (msg[]) into the terminal
 void error(const char msg[]) {
     printf("ERROR: %s\n", msg);
 }
 
-void debug(const char msg[]) {
-    printf("DEBUG: %s\n", msg);
-}
-
-/*void loadBitmaps() {
-    //load all bitmap arrays for the al_load_bitmap function
-    //load backgrounds in one array, use those background variables for paths in scenes struct array
-    ALLEGRO_BITMAP *scBGs[20] = {
-        al_load_bitmap("assets/bg/sc0.png"),
-        al_load_bitmap("assets/bg/sc1.png"),
-        al_load_bitmap("assets/bg/sc2.png"),
-        // add
-    };
-    ALLEGRO_BITMAP *sprites[20] = {
-        al_load_bitmap("assets/sprites/sc0/button_map.png"),
-        al_load_bitmap("assets/sprites/sc0/button_info.png"),
-        // add
-    };
-}
-*/
-
+//returns the passed number (x) multiplied by SCREENSIZEMODIFIER. used to scaled coordinates and sizes for an adjusted window size.
 float s(int x) {
     return x * SCREENSIZEMODIFIER;
 }

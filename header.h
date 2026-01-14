@@ -19,6 +19,7 @@ struct Position {
     float y;
 };
 
+//width and height for use in other structs
 struct WidthHeight {
     int width;
     int height;
@@ -37,6 +38,7 @@ struct Scene {
     char sceneBio[200]; // biography of the scene (for browsers of the backend only)
 };
 
+//sprite struct; contains all information about a sprite, including its various instances (clones) and costumes
 struct Sprite {
     //an index for all sprites with coordination to a certain scene
     char nickname[50];
@@ -56,21 +58,23 @@ struct Sprite {
     bool invisible; //if true, the clicking functions ignore this sprite's presence (ie, mouse cursor sprites, bg, static elements)
     bool timed; // if it dissapears after a certain amount of time
     int timer; // how many frames its lifespan is. value decreases as it counts down.
-
 };
 
+//user statistics struct; used to contain all information about the user's progress in the game.
 struct UserStatistics {
     int happiness;
     int sealsCured;
     char sealsCuredSTRING[10]; //for rendering the number as text
 };
 
+//rgb for use in other structs where colour is needed.
 struct Rgb {
     int r;
     int g;
     int b;
 };
 
+//text queue struct; contains all information about a text element that is rendered.
 struct TextQueue {
     bool global;
     int sceneIndex;
@@ -86,10 +90,11 @@ struct TextQueue {
 //************ GLOBALS ******************************
 extern int activeScene;
 extern int calledScene; //if this changes, stuff is done and activeScene ultimately gets changed to comply.
-extern bool gameActive;
+extern bool gameActive; //used to keep while() loop running. turns false to end game.
 extern UserStatistics userStats;
 extern Position ms;
 
+//main arrays of scenes and sprites
 extern Scene scenes[20];
 extern Sprite sprites[100];
 extern TextQueue textQ[100];
@@ -97,11 +102,11 @@ extern TextQueue textQ[100];
 extern int globalsPresent[20];
 
 //seal names
-extern char sealNames[2][50];
+extern char sealNames[5][50];
 
 //game functionality
-extern int tool; //which tool the user is using on the seals, 0 = [ADD VALUES]
-extern int toolEffect[20];
+extern int tool; //which tool the user is using on the seals, 0 = chocolate, 1 = pats, 2 = academic validation, 3 = none
+extern int toolEffect[20]; // effects of each tool (- or + value on happiness)
 
 //game information
 extern char gameTitle[50];
@@ -115,12 +120,13 @@ extern char gameVersionName[20];
 #define DISPLAY_W 2500
 #define DISPLAY_H 1500
 
-#define SCREENSIZEMODIFIER 1
+//please change for smaller/larger screen sizes.
+#define SCREENSIZEMODIFIER 0.5
 
+//max amount of sprites. 
 #define MAXSPRITES 100
 
-//prototypes
-void clear();
+//prototypes -- see functions.cpp for details on a function
 void initScene(Scene scenes[], int index, Sprite sprites[], TextQueue textQ[], int &activeScene);
 void specialSceneSetup(Scene scenes[], int index, Sprite sprites[], TextQueue textQ[]);
 int loadStats(struct UserStatistics &stats);
@@ -131,7 +137,7 @@ void newSeals(/*char* sealNames[], */Scene scenes[], int sceneIndex);
 float s(int x);
 void initGlobalMenu(Sprite sprites[], TextQueue textQ[], bool reverse);
 void drawSeals(Scene scenes[], Sprite sprites[], int sceneIndex);
-void debug(const char msg[]);
 void visReact(Sprite sprites[], int spriteIndex, int spriteInst,bool reverse);
 void spriteReact(Sprite sprites[], Scene scenes[], int spriteIndex, int spriteInstance);
 void undrawGlobals(Sprite sprites[], TextQueue textQ[]);
+void sortGlobalsByHierarchy(Sprite sprites[], int sortedGlobals[], int &numGlobals);
